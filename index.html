@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Funny Man Finance is the home of Capital Cascade, Zen Poke, Post Fiat work, AI-assisted software projects, portfolio writing, and finance humor from Andrew Worden.">
+    <meta name="description" content="Play Capital Cascade, read Andrew Worden’s accounting jokes and explore his games, book and other projects.">
     <meta name="robots" content="index,follow">
     <meta name="theme-color" content="#162b22">
     <link rel="icon" href="/favicon.ico" sizes="any">
@@ -11,15 +11,15 @@
     <link rel="canonical" href="https://funnymanfinance.com/">
     <meta property="og:site_name" content="Funny Man Finance">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Zen Poke, Post Fiat, and Projects by Andrew Worden | Funny Man Finance">
-    <meta property="og:description" content="Explore Zen Poke, Post Fiat work, AI-assisted software projects, portfolio writing, support pages, and finance humor from Andrew Worden.">
+    <meta property="og:title" content="Projects &amp; Accounting Jokes by Andrew Worden | Funny Man Finance">
+    <meta property="og:description" content="Play Capital Cascade, read Andrew Worden’s accounting jokes and explore his games, book and other projects.">
     <meta property="og:url" content="https://funnymanfinance.com/">
-    <meta property="og:image" content="https://funnymanfinance.com/images/zen-poke/updated/01-hero.png">
+    <meta property="og:image" content="https://funnymanfinance.com/images/accounting_jokes.png">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Zen Poke, Post Fiat, and Projects by Andrew Worden | Funny Man Finance">
-    <meta name="twitter:description" content="Funny Man Finance is the home of Capital Cascade, Zen Poke, Post Fiat work, AI-assisted software projects, and portfolio writing from Andrew Worden.">
-    <meta name="twitter:image" content="https://funnymanfinance.com/images/zen-poke/updated/01-hero.png">
-    <title>Zen Poke, Post Fiat, and Projects by Andrew Worden | Funny Man Finance</title>
+    <meta name="twitter:title" content="Projects &amp; Accounting Jokes by Andrew Worden | Funny Man Finance">
+    <meta name="twitter:description" content="Play Capital Cascade, read Andrew Worden’s accounting jokes and explore his games, book and other projects.">
+    <meta name="twitter:image" content="https://funnymanfinance.com/images/accounting_jokes.png">
+    <title>Projects &amp; Accounting Jokes by Andrew Worden | Funny Man Finance</title>
     <link rel="stylesheet" href="/css/style.css">
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-6RSLTND03L"></script>
     <script>
@@ -55,6 +55,11 @@
                     },
                     "about": [
                         {
+                            "@type": "CreativeWork",
+                            "name": "Accounting Jokes",
+                            "url": "https://funnymanfinance.com/accountingjokes/"
+                        },
+                        {
                             "@type": "SoftwareApplication",
                             "name": "Capital Cascade",
                             "url": "https://funnymanfinance.com/capital-cascade/"
@@ -73,126 +78,169 @@
         }
     </script>
 </head>
-<body>
+<body class="portfolio-home">
     <header>
         <a href="/" class="site-logo">Funny Man Finance</a>
         <button class="menu-toggle" aria-label="Toggle navigation">&#9776;</button>
-        <nav>
-            <a href="/">Home</a>
-            <a href="/zen-poke/">Zen Poke</a>
+        <nav aria-label="Main">
+            <a href="/" aria-current="page">Home</a>
+            <a href="/#projects">Projects</a>
+            <a href="/accountingjokes/">Accounting Jokes</a>
             <a href="/capital-cascade/">Capital Cascade</a>
-            <a href="/post-fiat/">Post Fiat</a>
             <a href="/blog/">Blog</a>
-            <a href="/accountingjokes/">Jokes</a>
+            <a href="/zen-poke/">Zen Poke</a>
+            <a href="/post-fiat/">Post Fiat</a>
             <a href="/contact/">Contact</a>
         </nav>
     </header>
 
     <main>
-        <section class="hero">
-            <h1>Zen Poke, Post Fiat, and Projects by Andrew Worden</h1>
-            <p>Funny Man Finance is the home of Zen Poke, my Post Fiat work, Capital Cascade, AI-assisted software projects, portfolio writing, and a running archive of finance humor.</p>
+        <section class="home-intro">
+            <div class="home-wrap intro-grid">
+                <div>
+                    <p class="home-label">Andrew Worden · Funny Man Finance</p>
+                    <h1>Side projects &amp;<br><i>accounting jokes.</i></h1>
+                    <p>I’m Andrew. I build games and write jokes about money. The jokes are free. I’m working on the cash flow.</p>
+                    <div class="home-links">
+                        <a class="button-link" href="#projects">Explore projects ↓</a>
+                        <a class="button-link button-link-secondary" href="/accountingjokes/#all-jokes">Read all 72 jokes</a>
+                    </div>
+                </div>
+                <article id="jokes" aria-labelledby="joke-heading">
+                    <div class="joke-copy">
+                        <h2 class="home-label" id="joke-heading">Accounting jokes</h2>
+                        <div aria-live="polite" aria-atomic="true">
+                            <p id="setup">What do you call really tall expenses?</p>
+                            <p id="punch">Overhead.</p>
+                        </div>
+                        <button id="another" type="button" hidden>Another joke ↻</button>
+                    </div>
+                    <img src="/images/accounting_jokes.png" alt="" width="1536" height="1024">
+                </article>
+            </div>
         </section>
 
-        <section class="content-grid">
-            <div class="card" id="about">
-                <img src="images/profile.png" alt="Portrait of Andrew Worden" width="150" style="border-radius:50%">
-                <h2>About Andrew</h2>
-                <p>I am Andrew Worden, the person behind Funny Man Finance, TangleAccountant, and Zen Poke. This site now acts as the public home for Zen Poke, my Post Fiat work, and the broader portfolio around writing and AI-assisted building.</p>
-                <p>My background started in finance and investing, then expanded into writing, software, and game development. The main focus here now is shipping useful digital products, publishing clearer public artifacts, and documenting what I learn as I build.</p>
-                <p>If you want the app first, head to the <a href="/zen-poke/">main Zen Poke page</a>. If you want the new Post Fiat section, open <a href="/post-fiat/">Post Fiat</a>. If you want the broader writing and updates, the <a href="/blog/">blog</a> and <a href="/contact/">contact page</a> are the best next stops.</p>
+        <section id="projects" class="home-wrap">
+            <h2>Selected projects</h2>
+            <div class="project-pair">
+                <article id="capital-cascade" class="project-feature">
+                    <a class="project-art" href="/capital-cascade/" aria-label="Play Capital Cascade">
+                        <img src="/capital-cascade/art/ventures/agency.webp" alt="">
+                    </a>
+                    <div>
+                        <p class="home-label">Browser game</p>
+                        <h3>Capital Cascade</h3>
+                        <p>Build a fortune with a paper route, tax jokes and lawn-mowing goats. Balance the books and solve a daily receipt puzzle.</p>
+                        <a class="button-link" href="/capital-cascade/">Play Capital Cascade</a>
+                        <small>Free to play · Saves on this device</small>
+                    </div>
+                </article>
+                <article id="book" class="project-feature">
+                    <a class="project-art" href="/blog/blog-post-1.html" aria-label="Read the story behind the book">
+                        <img src="/images/blog_how_i_made_over_1000_4.jpg" alt="Financial Jokes for Financial Folks book cover">
+                    </a>
+                    <div>
+                        <p class="home-label">The joke book</p>
+                        <h3>Financial Jokes for Financial Folks</h3>
+                        <p>I wrote a book of accounting jokes. Then I did the math on what it cost to publish and how much it earned.</p>
+                        <div class="home-links">
+                            <a class="button-link" href="/blog/blog-post-1.html">Behind the book</a>
+                            <a href="https://a.co/d/hB4nvh5">View on Amazon ↗</a>
+                        </div>
+                    </div>
+                </article>
             </div>
+            <div class="archive-links">
+                <h3>More jokes</h3>
+                <a href="/accountingjokes/#all-jokes">Full archive</a>
+                <a href="/accountant-jokes/">Accountants &amp; audits</a>
+                <a href="/finance-jokes/">Money &amp; investing</a>
+            </div>
+            <h2>More projects</h2>
+            <div class="project-pair">
+                <div class="project-note" id="zen-poke">
+                    <a class="app-card-thumb-link" href="/zen-poke/" aria-label="Open the Zen Poke page">
+                        <img src="images/zen-poke/updated/01-hero.png" alt="Zen Poke puzzle selection screen" class="app-card-thumb" loading="lazy">
+                    </a>
+                    <h3><a href="/zen-poke/">Zen Poke</a></h3>
+                    <p>Uncover felt illustrations one tap at a time in a quiet puzzle game for iPhone and iPad.</p>
+                    <details><summary>App details, downloads &amp; guides</summary>
+                        <a class="app-card-badge app-card-badge--live" href="/zen-poke/iphone/">Available on the App Store</a>
+                        <a class="app-card-badge" href="/zen-poke/android/">Android updates available here</a>
 
-            <div class="card" id="blog">
-                <h2>Latest Writing</h2>
-                <p>The writing now covers Zen Poke updates, Post Fiat work, indie app experiments, and whatever else seems worth documenting in public. These pages explain what I am building, what I am testing, and how the projects are evolving.</p>
+                        <p>Zen Poke is a relaxing and calming mobile game designed to feel comfortable on your phone. You slowly reveal soft art scenes, make visible progress with every tap, and play in short, low-pressure sessions that feel more soothing than demanding.</p>
+                        <p><strong>100 relaxing puzzles are available right now, with new ones added regularly.</strong></p>
+                        <p>The game is designed for people who want something cozy and tactile-feeling to do when they do not want a loud, high-stress mobile game. It works well for short breaks, evening wind-down time, and casual daily play, with a poke-to-reveal loop that makes every tap feel like progress.</p>
+                        <div class="card-cta-group">
+                            <a class="app-store-badge" href="https://apps.apple.com/us/app/zen-poke/id6759535111?utm_source=funnymanfinance&amp;utm_medium=website&amp;utm_campaign=zen_poke_site&amp;utm_content=homepage_card" aria-label="Download Zen Poke on the App Store">
+                                <img src="images/app-store-badge.svg" alt="Download Zen Poke on the App Store">
+                            </a>
+                            <a class="button-link" href="/zen-poke/">Zen Poke App Details</a>
+                            <a class="button-link button-link-secondary" href="/zen-poke/faq/">Zen Poke FAQ</a>
+                            <a class="button-link button-link-secondary" href="/zen-poke/android/">Android Status</a>
+                            <a class="button-link button-link-secondary" href="/support/zen-poke/">Support</a>
+                        </div>
+                        <div id="guides">
+                            <h4>Zen Poke Guides</h4>
+                            <p>These pages are built to answer the most common questions about Zen Poke, clarify platform availability, and explain how the game fits into the relaxing, calming, and low-pressure mobile game space.</p>
+                            <ul>
+                                <li><a href="/zen-poke/faq/">Zen Poke FAQ</a></li>
+                                <li><a href="/zen-poke/how-to-play/">How to Play Zen Poke</a></li>
+                                <li><a href="/zen-poke/relaxing-game-for-iphone/">Zen Poke as a Relaxing Game for iPhone</a></li>
+                                <li><a href="/zen-poke/calming-games-for-adults/">Zen Poke for Calming Games for Adults</a></li>
+                                <li><a href="/zen-poke/stress-relief-games/">Zen Poke for Stress Relief Games</a></li>
+                                <li><a href="/zen-poke/relaxing-puzzle-game/">Why Zen Poke Is a Relaxing Puzzle Game</a></li>
+                                <li><a href="/zen-poke/offline-puzzle-game-iphone/">Zen Poke as an Offline-Friendly iPhone Puzzle Game</a></li>
+                                <li><a href="/zen-poke/daily-puzzle-game/">Zen Poke Daily Puzzle Game Overview</a></li>
+                                <li><a href="/zen-poke/brand-facts/">Zen Poke Brand Facts</a></li>
+                            </ul>
+                        </div>
+                    </details>
+                </div>
+                <div class="project-note" id="post-fiat">
+                    <h3><a href="/post-fiat/">Post Fiat</a></h3>
+                    <p>My contributor notes, a plain-English introduction to the project and the work I’ve shared so far.</p>
+                    <details><summary>Summary, brief &amp; tasks</summary>
+                        <p>The new Post Fiat section tracks my public contributor work as I learn the project by shipping bounded artifacts instead of just circling the idea from the outside.</p>
+                        <p>It currently includes a plain-English project summary, a contributor-readiness brief, and a task hub where future Post Fiat work can accumulate in one place.</p>
+                        <div class="card-cta-group">
+                            <a class="button-link" href="/post-fiat/">Open Post Fiat Summary</a>
+                            <a class="button-link button-link-secondary" href="/post-fiat/contributor-readiness/">Read the Brief</a>
+                            <a class="button-link button-link-secondary" href="/post-fiat/tasks/">View Tasks</a>
+                        </div>
+                    </details>
+                </div>
+
+            </div>
+        </section>
+
+        <div class="home-wrap project-pair home-notes">
+            <section id="blog">
+                <h2>Selected writing</h2>
+                <a href="/blog/skydive-and-the-balance-sheet.html">My First Audit in Capital Cascade Was for $32</a>
                 <ul>
+                    <li><a href="/blog/blog-post-1.html">How I made over $1,000 in one month by self-publishing a joke book</a></li>
                     <li><a href="/post-fiat/contributor-readiness/">Post Fiat Contributor-Readiness Brief</a></li>
                     <li><a href="/blog/poke-to-reveal-games-asmr-stress-relief-2026.html">Why Poke-to-Reveal Games Are the New ASMR for Stress Relief in 2026</a></li>
                     <li><a href="/blog/zen-poke-launch.html">Zen Poke Is Live on the App Store</a></li>
                     <li><a href="/blog/zen-poke-announcement.html">Zen Poke Is In Development</a></li>
                 </ul>
-            </div>
-
-            <div class="card" id="post-fiat">
-                <a class="app-card-badge app-card-badge--live" href="/post-fiat/">Now Live</a>
-                <h2>Post Fiat</h2>
-                <p>The new Post Fiat section tracks my public contributor work as I learn the project by shipping bounded artifacts instead of just circling the idea from the outside.</p>
-                <p>It currently includes a plain-English project summary, a contributor-readiness brief, and a task hub where future Post Fiat work can accumulate in one place.</p>
-                <div class="card-cta-group">
-                    <a class="button-link" href="/post-fiat/">Open Post Fiat Summary</a>
-                    <a class="button-link button-link-secondary" href="/post-fiat/contributor-readiness/">Read the Brief</a>
-                    <a class="button-link button-link-secondary" href="/post-fiat/tasks/">View Tasks</a>
-                </div>
-            </div>
-
-            <div class="card" id="zen-poke">
-                <a class="app-card-thumb-link" href="/zen-poke/" aria-label="Open the Zen Poke page">
-                    <img src="images/zen-poke/updated/01-hero.png" alt="Zen Poke puzzle selection screen" class="app-card-thumb" loading="lazy">
-                </a>
-                <a class="app-card-badge app-card-badge--live" href="/zen-poke/iphone/">Available on the App Store</a>
-                <a class="app-card-badge" href="/zen-poke/android/">Android updates available here</a>
-                <h2>Zen Poke</h2>
-                <p>Zen Poke is a relaxing and calming mobile game designed to feel comfortable on your phone. You slowly reveal soft art scenes, make visible progress with every tap, and play in short, low-pressure sessions that feel more soothing than demanding.</p>
-                <p><strong>100 relaxing puzzles are available right now, with new ones added regularly.</strong></p>
-                <p>The game is designed for people who want something cozy and tactile-feeling to do when they do not want a loud, high-stress mobile game. It works well for short breaks, evening wind-down time, and casual daily play, with a poke-to-reveal loop that makes every tap feel like progress.</p>
-                <div class="card-cta-group">
-                    <a class="app-store-badge" href="https://apps.apple.com/us/app/zen-poke/id6759535111?utm_source=funnymanfinance&amp;utm_medium=website&amp;utm_campaign=zen_poke_site&amp;utm_content=homepage_card" aria-label="Download Zen Poke on the App Store">
-                        <img src="images/app-store-badge.svg" alt="Download Zen Poke on the App Store">
-                    </a>
-                    <a class="button-link" href="/zen-poke/">Zen Poke App Details</a>
-                    <a class="button-link button-link-secondary" href="/zen-poke/faq/">Zen Poke FAQ</a>
-                    <a class="button-link button-link-secondary" href="/zen-poke/android/">Android Status</a>
-                    <a class="button-link button-link-secondary" href="/support/zen-poke/">Support</a>
-                </div>
-            </div>
-
-            <section class="card" id="capital-cascade">
-                <a class="cascade-art" href="/capital-cascade/" aria-label="Play Capital Cascade">
-                    <img src="/capital-cascade/art/ui/big-deal-core.webp" alt="" width="200" height="200" loading="lazy">
-                </a>
-                <div>
-                    <h2>Capital Cascade</h2>
-                    <p>My paper route is finally turning a profit. The returns are on the porch.</p>
-                    <p>Deliver papers, launch a tax joke website and rent out lawn-mowing goats. Grow your net worth, balance the books and try a fresh receipt puzzle every day.</p>
-                    <div class="card-cta-group">
-                        <a class="button-link" href="/capital-cascade/">Play Capital Cascade</a>
-                        <a class="button-link button-link-secondary" href="/accountingjokes/">Accounting Jokes</a>
-                    </div>
-                    <p>Free in your browser. Progress stays on this device.</p>
-                </div>
+                <a href="/blog/">All writing →</a>
             </section>
-
-            <div class="card" id="guides">
-                <h2>Zen Poke Guides</h2>
-                <p>These pages are built to answer the most common questions about Zen Poke, clarify platform availability, and explain how the game fits into the relaxing, calming, and low-pressure mobile game space.</p>
-                <ul>
-                    <li><a href="/zen-poke/faq/">Zen Poke FAQ</a></li>
-                    <li><a href="/zen-poke/how-to-play/">How to Play Zen Poke</a></li>
-                    <li><a href="/zen-poke/relaxing-game-for-iphone/">Zen Poke as a Relaxing Game for iPhone</a></li>
-                    <li><a href="/zen-poke/calming-games-for-adults/">Zen Poke for Calming Games for Adults</a></li>
-                    <li><a href="/zen-poke/stress-relief-games/">Zen Poke for Stress Relief Games</a></li>
-                    <li><a href="/zen-poke/relaxing-puzzle-game/">Why Zen Poke Is a Relaxing Puzzle Game</a></li>
-                    <li><a href="/zen-poke/offline-puzzle-game-iphone/">Zen Poke as an Offline-Friendly iPhone Puzzle Game</a></li>
-                    <li><a href="/zen-poke/daily-puzzle-game/">Zen Poke Daily Puzzle Game Overview</a></li>
-                    <li><a href="/zen-poke/brand-facts/">Zen Poke Brand Facts</a></li>
-                </ul>
-            </div>
-
-            <div class="card" id="jokes">
-                <h2>Accounting Jokes</h2>
-                <p>Funny Man Finance started with a lot of accounting and finance humor, and that side of the site is still here. If you want free jokes for accountants, finance people, or anyone who enjoys corny money puns, the archive is still open.</p>
-                <p>The jokes help preserve the personality of the site, while Zen Poke represents the current app and game-building direction.</p>
-                <div class="card-cta-group">
-                    <a class="button-link" href="/accountingjokes/">Read the Accounting Jokes</a>
-                    <a class="button-link button-link-secondary" href="https://a.co/d/hB4nvh5">View the Joke Book on Amazon</a>
-                </div>
-            </div>
-        </section>
+            <section id="about">
+                <img src="images/profile.png" alt="Portrait of Andrew Worden" width="92" height="92" loading="lazy">
+                <h2>About Andrew</h2>
+                <p>I’m Andrew Worden, also known as TangleAccountant. I started out in finance and investing. Somewhere between the spreadsheets and the punchlines, I started building games.</p>
+                <p>Here I share my writing, accounting humor and experiments with AI-assisted software development.</p>
+                <a href="/contact/">Get in touch →</a>
+            </section>
+        </div>
     </main>
 
     <footer class="site-footer">
         <div class="footer-links">
+            <a href="/#projects">Projects</a>
+            <a href="/accountingjokes/">Accounting Jokes</a>
             <a href="/zen-poke/">Zen Poke</a>
             <a href="/capital-cascade/">Capital Cascade</a>
             <a href="/post-fiat/">Post Fiat</a>
@@ -203,19 +251,69 @@
             <a href="/terms/zen-poke/">Terms</a>
             <a href="/contact/">Contact</a>
         </div>
-        <p>Funny Man Finance is the public home of Capital Cascade, Zen Poke, Post Fiat work, and the portfolio site of Andrew Worden.</p>
+        <p>Games, side projects and accounting humor by Andrew Worden.</p>
         <p>&copy; 2026 Funny Man Finance / Andrew Worden</p>
     </footer>
 
     <script>
-        document.querySelector('.menu-toggle').addEventListener('click', function() {
-            document.querySelector('nav').classList.toggle('active');
+        const toggle = document.querySelector('.menu-toggle');
+        const nav = document.querySelector('header nav');
+        function setMenu(open) {
+            nav.classList.toggle('active', open);
+            toggle.setAttribute('aria-expanded', String(open));
+        }
+        setMenu(false);
+        toggle.addEventListener('click', () => setMenu(!nav.classList.contains('active')));
+        nav.addEventListener('click', () => setMenu(false));
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape' && nav.classList.contains('active')) {
+                setMenu(false);
+                toggle.focus();
+            }
         });
-        document.querySelectorAll('nav a').forEach(link => {
-            link.addEventListener('click', () => {
-                document.querySelector('nav').classList.remove('active');
-            });
-        });
+
+        // A small sample from Andrew’s archive. The first joke works without JS.
+        const setup = document.getElementById('setup');
+        const punch = document.getElementById('punch');
+        const another = document.getElementById('another');
+        const jokes = [
+            [setup.textContent, punch.textContent],
+            ["How did the accountant unlock their door?", "They used their ten key."],
+            ["Why can’t the car payment make any friends?", "Because they’re always “a loan.”"],
+            ["Why do fixed interest rates smell so bad?", "Because they never change."],
+            ["Why is prepaid expense soup so thick?", "Because it’s reduced every month."],
+            ["I keep trying to tell my accounting jokes at work…", "But my boss says it’s hardly “material.”"]
+        ];
+        // Reserve room for the longest pair at this width, even after a font swap.
+        const sample = setup.parentElement;
+        sample.className = 'joke-pair';
+        for (const [question, answer] of jokes.slice(1)) {
+            const pair = document.createElement('div');
+            pair.className = 'joke-pair';
+            pair.setAttribute('aria-hidden', 'true');
+            pair.style.visibility = 'hidden';
+            for (const text of [question, answer]) {
+                const line = document.createElement('p');
+                line.textContent = text;
+                pair.append(line);
+            }
+            sample.after(pair);
+        }
+        let joke = 0;
+        another.hidden = false;
+        another.onclick = () => {
+            joke = (joke + 1) % jokes.length;
+            [setup.textContent, punch.textContent] = jokes[joke];
+        };
+        function showGuide() {
+            if (location.hash === '#guides') {
+                const guides = document.getElementById('guides');
+                guides.closest('details').open = true;
+                guides.scrollIntoView();
+            }
+        }
+        window.addEventListener('hashchange', showGuide);
+        showGuide();
     </script>
 </body>
 </html>

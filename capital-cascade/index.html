@@ -23,7 +23,7 @@
     />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="manifest" href="manifest.webmanifest" />
-    <link rel="stylesheet" href="styles.css?v=2.3.0" />
+    <link rel="stylesheet" href="styles.css?v=2.3.1" />
   </head>
   <body>
     <div id="hoverTooltip" class="hover-tooltip-layer" hidden></div>
@@ -70,8 +70,9 @@
             <p id="assignment"></p>
             <button id="pause" hidden>Pause job</button>
             <button id="print" class="primary" hidden>Collect job bonus</button>
+            <button class="return-earn" data-jump="#deal">↑ Back to deliveries</button>
             <details><summary>How jobs pay</summary>
-              <p>One job at a time. Collect to bank +2% cashflow forever and a perk for the next matching contract. The preview follows your progress until you collect. Unused perks roll over to your next cycle.</p>
+              <p>One job at a time. Collect to bank +2% cashflow forever and a perk for the next matching contract. Cash perks pay when you choose the first contract reward, even if you bought the business early. Contracts settle in order. Unused perks roll over to your next cycle.</p>
             </details>
           </section>
           <section class="panel event-panel" id="market" tabindex="-1">
@@ -209,6 +210,19 @@
                   <use href="#home" x="18" y="19" color="#fff5d8"/>
                   <use href="#home" x="187" y="19" color="#ffc78c"/>
                   <use href="#home" x="357" y="19" color="#bde6dc"/>
+                  <g class="route-art" stroke="#214839" stroke-width="2.5" stroke-linejoin="round">
+                    <path d="M139 116v27" stroke-width="5"/>
+                    <path fill="#fff5d8" d="M124 121v-10a8 8 0 0 1 8-8h15q8 0 8 8v10z"/>
+                    <path fill="#408569" d="M124 121v-10a8 8 0 0 1 16 0v10z"/>
+                    <path d="M147 114V95h10v6h-10" fill="#ff8454"/>
+                    <path d="M126 113h11" stroke="#fff"/>
+                  </g>
+                  <g class="site-art" stroke="#214839" stroke-width="2.5" stroke-linejoin="round">
+                    <rect x="201" y="47" width="118" height="30" rx="6" fill="#fffade"/>
+                    <path d="M205 77h110l6 12H199z" fill="#ea774e"/>
+                    <path d="M218 79l-3 9m24-9-1 9m22-9v9m21-9 1 9m20-9 3 9" stroke="#fff5da" stroke-width="10"/>
+                    <text x="260" y="69" font-size="18" font-weight="900" text-anchor="middle" fill="#194636" stroke="none">TAX JOKES</text>
+                  </g>
                   <path d="M0 148H520V176H0" fill="#ffedce"/>
                   <path d="M0 171H520" stroke="#e6ceaa" stroke-width="5"/>
                   <g id="runner" transform="translate(49 0)">
@@ -232,13 +246,19 @@
             </div>
             <div class="contract">
               <div class="split"><span class="label">Next contract</span><small id="signed"></small></div>
-              <div class="split"><h2 id="objective" aria-live="polite"></h2><button id="order" class="primary" aria-describedby="hint"></button></div>
+              <div class="split"><h2 id="objective" aria-live="polite"></h2><button id="order" class="primary" aria-describedby="hint pendingJob"></button></div>
               <progress id="goalBar" value="0" max="1" aria-label="Contract progress"></progress>
               <p id="hint"></p>
+              <p id="pendingJob" hidden></p>
               <div id="rewards" hidden><button id="cash" class="primary"></button><button id="retain">+10% cashflow this cycle</button></div>
             </div>
             <button id="debtAlert" aria-controls="bank" hidden></button>
+            <button id="jobTracker" data-jump="#paper" hidden></button>
             <button id="cue" aria-live="polite" data-jump="#paper" hidden></button>
+            <div id="shortcuts" hidden>
+              <button data-jump="#paper">Side jobs ↓</button>
+              <button data-jump="#store">Businesses ↓</button>
+            </div>
             <div class="click-upgrade-row">
               <div id="clickLevelInfo" class="click-level-info">
                 <span class="label">Click Level 0</span>
@@ -291,6 +311,7 @@
             </div>
             <p id="venturePanelNote" class="panel-note"></p>
             <div id="ventureList" class="store-list"></div>
+            <button class="return-earn" data-jump="#deal">↑ Back to deliveries</button>
           </section>
           <section class="panel upgrades-panel">
             <div class="panel-head compact-head">
@@ -448,7 +469,7 @@
       <footer class="site-footer">
         <div class="footer-card">
           <span class="label">Build</span>
-          <strong>Capital Cascade <span id="footerVersionValue">v2.3.0</span></strong>
+          <strong>Capital Cascade <span id="footerVersionValue">v2.3.1</span></strong>
         </div>
         <div class="footer-card">
           <span class="label">Release Date</span>
@@ -472,7 +493,7 @@
         <button data-jump="#workspace">Vault</button>
       </div>
     </nav>
-    <script src="ledger.js?v=2.3.0"></script>
-    <script src="app.js?v=2.3.0"></script>
+    <script src="ledger.js?v=2.3.1"></script>
+    <script src="app.js?v=2.3.1"></script>
   </body>
 </html>

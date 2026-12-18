@@ -36,60 +36,26 @@
         return pathname.replace(/\/+$/, "") + "/";
     }
 
-    function ensurePostFiatNavLink() {
+    // Older pages have different subsets of this menu. Reuse their links and
+    // listeners, preserving additional destinations and keyboard reading order.
+    function alignNavigation() {
         var nav = document.querySelector("header nav");
-        var currentPath = normalizePath(window.location.pathname);
-        var link = null;
-
-        if (!nav) {
-            return;
-        }
-
-        Array.prototype.forEach.call(nav.querySelectorAll("a[href]"), function (candidate) {
-            try {
-                var candidateUrl = new URL(candidate.href, window.location.href);
-                if (normalizePath(candidateUrl.pathname) === "/post-fiat/") {
-                    link = candidate;
-                }
-            } catch (error) {
-                return;
+        if (!nav) return;
+        var items = [
+            ["/", "Home"], ["/#projects", "Projects"], ["/accountingjokes/", "Accounting Jokes"],
+            ["/capital-cascade/", "Capital Cascade"], ["/blog/", "Blog"],
+            ["/zen-poke/", "Zen Poke"], ["/post-fiat/", "Post Fiat"], ["/contact/", "Contact"]
+        ];
+        items.forEach(function (item) {
+            var link = nav.querySelector('a[href="' + item[0] + '"]');
+            if (!link) {
+                link = document.createElement("a");
+                link.href = item[0];
+                link.addEventListener("click", function () { nav.classList.remove("active"); });
             }
-        });
-
-        if (!link) {
-            link = document.createElement("a");
-            link.href = "/post-fiat/";
-            link.textContent = "Post Fiat";
-
-            var blogLink = null;
-            Array.prototype.forEach.call(nav.querySelectorAll("a[href]"), function (candidate) {
-                try {
-                    var candidateUrl = new URL(candidate.href, window.location.href);
-                    if (normalizePath(candidateUrl.pathname) === "/blog/") {
-                        blogLink = candidate;
-                    }
-                } catch (error) {
-                    return;
-                }
-            });
-
-            if (blogLink && blogLink.nextSibling) {
-                nav.insertBefore(link, blogLink.nextSibling);
-            } else if (blogLink) {
-                nav.appendChild(link);
-            } else {
-                nav.appendChild(link);
-            }
-        }
-
-        if (currentPath.indexOf("/post-fiat/") === 0) {
-            link.setAttribute("aria-current", "page");
-        } else {
-            link.removeAttribute("aria-current");
-        }
-
-        link.addEventListener("click", function () {
-            nav.classList.remove("active");
+            link.textContent = item[1];
+            if (item[0] === normalizePath(location.pathname)) link.setAttribute("aria-current", "page");
+            nav.appendChild(link);
         });
     }
 
@@ -215,17 +181,7 @@
         return null;
     }
 
-    ensurePostFiatNavLink();
-
-    // Older static pages share this navigation helper.
-    var nav = document.querySelector("header nav");
-    if (nav && !nav.querySelector('a[href="/capital-cascade/"]')) {
-        var game = document.createElement("a");
-        game.href = "/capital-cascade/";
-        game.textContent = "Capital Cascade";
-        nav.insertBefore(game, nav.querySelector('a[href="/post-fiat/"]'));
-        game.addEventListener("click", function () { nav.classList.remove("active"); });
-    }
+    alignNavigation();
 
     document.addEventListener("click", function (event) {
         var link = event.target.closest("a[href]");

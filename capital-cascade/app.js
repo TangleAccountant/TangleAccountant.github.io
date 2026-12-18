@@ -1,4 +1,4 @@
-const GAME_VERSION = "v2.3.0";
+const GAME_VERSION = "v2.3.1";
 const RELEASE_DATE = "2026-12-18";
 const STORAGE_KEY = "capital-cascade-save-v6";
 const TICK_MS = 150;
@@ -2694,7 +2694,10 @@ function renderVentures() {
   }
   setSectionToggle(els.ventureToggle, uiState.venturesExpanded, "All", "Focus", Math.max(0, ventures.length - visibleVentures.length));
 
+  const perks = pendingPerks(state);
   visibleVentures.forEach(v => {
+    const pending = perks.filter(item => item.v === v && item.index < ventures.length*2);
+    const bonus = pending.map(item => " · " + item.terms).join("");
     const unlocked = ventureUnlocked(v, state);
     const owned = state.ventures[v.id];
     const cost = getVentureCost(v.id, state);
@@ -2709,7 +2712,7 @@ function renderVentures() {
         kicker: v.category,
         title: v.name,
         desc: v.desc,
-        status: "Tracking",
+        status: "Tracking" + bonus,
         primaryValue: `${formatMoney(unitIncome)}/s`,
         secondaryValue: `Unlock at ${formatMoney(v.unlockAtLifetime)} earned`,
         buttonText: "Locked",
@@ -2731,7 +2734,7 @@ function renderVentures() {
       kicker: v.category,
       title: v.name,
       desc: v.desc,
-      status: owned > 0 ? `Live x${owned}` : "Entry point",
+      status: (owned > 0 ? `Live x${owned}` : "Entry point") + bonus,
       primaryValue: `${formatMoney(owned > 0 ? income : unitIncome)}/sec`,
       secondaryValue: `Next ${formatMoney(cost)}`,
       buttonText: `Buy${amountLabel}`,
@@ -3441,9 +3444,8 @@ function tick() {
 function init() {
   cacheEls();
   saveStatus(saveProblem);
-  issue = state.paper.current === null
-    ? (state.paper.printed.length ? (new Date().getDay()+6)%7 : 0)
-    : Math.floor(state.paper.current / 2);
+  const job = state.paper.current ?? pendingPerks(state)[0]?.job;
+  issue = job != null ? Math.floor(job/2) : state.paper.printed.length ? (new Date().getDay()+6)%7 : 0;
   bindPaper();
   bindFinance();
   const options = document.getElementById("options");
@@ -3471,7 +3473,9 @@ function init() {
   for (const jump of document.querySelectorAll("[data-jump]")) {
     jump.onclick = () => {
       const section = document.querySelector(jump.dataset.jump);
-      section.focus({ preventScroll: true });
+      if (section.id === "audit") section.open = true;
+      const target = section.id === "audit" ? section.querySelector("summary") : section;
+      target.focus({ preventScroll: true });
       section.scrollIntoView({ block: "start" });
     };
   }

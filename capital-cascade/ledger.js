@@ -73,15 +73,36 @@ function publishStory(s) {
 }
 
 let issue = (new Date().getDay() + 6) % 7;
+// Jobs queue by contract type. The save already contains both the collection
+// order and the remaining counts, including perks carried into a new cycle.
+function perkTarget(side, s, offset) {
+  const index = s.signed + (s.signed%2 === side ? 0 : 1) + 2*offset;
+  const v = ventures[Math.floor(index/2) % ventures.length];
+  const when = index >= ventures.length*2 ? "Next cycle · " : "";
+  const terms = side ? "4 units instead of 5" : `+${formatMoney(Math.ceil(v.baseCost*0.4))} on first contract payout`;
+  return {index, v, terms, label: `${when}${v.name} · ${terms}`};
+}
+
 function perkLabel(side,s) {
-  const index = s.signed + (s.signed%2 === side ? 0 : 1) + 2*(s.paper.perks?.[side] || 0);
-  const name = ventures[Math.floor(index/2) % ventures.length].name;
-  const when = index >= ventures.length*2 ? "next cycle · " : "";
-  return when + name + (side ? " · finish at 4 instead of 5" : " · extra cash on first unit (40% of list price)");
+  return perkTarget(side,s,s.paper.perks?.[side] || 0).label;
+}
+
+function pendingPerks(s) {
+  const queue = [];
+  for (const side of [0,1]) {
+    const remaining = s.paper.perks?.[side] || 0;
+    if (!remaining) continue;
+    const jobs = s.paper.printed.filter(id => id%2 === side).slice(-remaining);
+    for (let i=0; i<remaining; i++) {
+      queue.push({...perkTarget(side,s,i),job:jobs[i]});
+    }
+  }
+  return queue.sort((a,b) => a.index-b.index);
 }
 
 function renderPaper() {
   const p = state.paper;
+  const pending = pendingPerks(state);
   const id = p.current;
   const done = id !== null && p.counts[id] >= stories[id][2];
   labelText(element("folio"), `Client ${issue+1}/7 · ${p.printed.length}/14 jobs · +${p.printed.length*2}% forever`);
@@ -101,7 +122,9 @@ function renderPaper() {
     labelText(button.querySelector("b"),paid ? joke : goal);
     labelText(button.querySelector("small"),paid ? "Paid · +2% cashflow forever" :
       `${key === id ? "Active" : "Start"} · ${Math.floor(p.counts[key])}/${target} · ${side ? "+40% cashflow, −15% taps" : "+40% taps, −15% cashflow"}`);
-    labelText(button.querySelector("em"),paid ? "" : "Collect for " + perkLabel(side,state));
+    const banked = pending.find(item => item.job === key);
+    labelText(button.querySelector("em"),paid ? (banked ? "Pending · " + banked.label : "") :
+      "Collect for " + perkLabel(side,state));
   }
 }
 
@@ -121,7 +144,9 @@ function bindPaper() {
           showToast(stories[p.printed.at(-1)][3]);
         }
         break;
-      default: p.current = issue * 2 + Number(button.id === "story1");
+      case "story0":
+      case "story1": p.current = issue * 2 + Number(button.id === "story1"); break;
+      default: return;
     }
     render(true);
     persistState();
@@ -167,6 +192,14 @@ function renderContract() {
   el("order").hidden = !task || task.ready;
   el("rewards").hidden = !task?.ready;
   el("goalBar").hidden = !task;
+  const [next] = pendingPerks(state);
+  const note = el("pendingJob");
+  note.hidden = !next || (next.index === state.signed && task?.ready && task.tip > 0);
+  if (note.hidden) labelText(note,"");
+  else {
+    const after = task && next.index === state.signed+1 ? `After ${task.v.name} · ` : "";
+    labelText(note, `${after}${next.label}`);
+  }
   if (!task) {
     el("objective").textContent = "Every contract signed";
     el("hint").textContent = getNextExitTarget();
@@ -447,7 +480,9 @@ function bindFinance() {
     if (open) renderSheet();
   };
   element("books").onclick = () => toggle(sheet.hidden);
-  document.querySelector('[data-jump="#deal"]').addEventListener("click",()=>toggle(false));
+  for (const back of document.querySelectorAll('[data-jump="#deal"]')) {
+    back.addEventListener("click",()=>toggle(false));
+  }
   element("done").onclick = () => {toggle(false);element("books").focus();};
   for (const id of ["credit","debtAlert"]) element(id).onclick = () => {
     toggle(true);
@@ -543,14 +578,21 @@ function renderFinance(worth,flow) {
   const business = pickOwnedVentures(state).length>0;
   const expanded = business && (state.signed>0 || state.lifetimeCapital>=100);
   const advanced = expanded && state.lifetimeCapital>=500;
+  // Keep the earning target in place through the first website reward.
+  const neighborhood = expanded && state.cycle === 1 && state.signed < 3 && !advanced;
+  document.body.classList.toggle("neighborhood",neighborhood);
+  element("street").classList.toggle("has-route",!!state.ventures.freelanceDesk);
+  element("street").classList.toggle("has-site",!!state.ventures.newsletter);
   const loan = state.loan;
   const display = (selector,yes) => document.querySelectorAll(selector).forEach(el=>el.hidden=!yes);
   document.body.classList.toggle("opening",!expanded);
   const sheet = element("sheet");
-  const side = expanded && matchMedia("(min-width:1051px)").matches;
+  const side = expanded && !neighborhood && matchMedia("(min-width:1051px)").matches;
   const anchor = side ? element("paper") : document.querySelector(".capital-stage");
   if (sheet.nextElementSibling !== anchor) anchor.before(sheet);
-  display(".lane-left,.lane-right,.mobile-nav,.wire",expanded);
+  display(".lane-left,.lane-right,.mobile-nav",expanded);
+  display(".wire",expanded && !neighborhood);
+  display("#shortcuts",neighborhood);
   display(".click-upgrade-row,.upgrades-panel",expanded && state.lifetimeCapital>=100);
   display("#paper,#newsJump",expanded);
   display(".status-panel,#workspace,[data-jump='#workspace']",advanced);
@@ -590,8 +632,16 @@ function renderFinance(worth,flow) {
   const cue = element("cue");
   const opportunity = done ? ["#paper","Collect your job bonus"] :
     expanded && state.pendingEventId ? ["#market",eventIndex[state.pendingEventId].effectText(getEventStrengthMultiplier(state),state)] :
+    expanded && state.signed === 2 && !state.ventures.newsletter && state.capital < getVentureCost("newsletter") &&
+      calendarDay() > (p.lastAudit ?? -1) && !element("audit").open ? ["#audit","Fund the site · solve two receipts for 45s of cashflow"] :
     expanded && !p.printed.length && p.current===null ? ["#paper","Pick a side job · boost taps or cashflow"] :
     advanced && getExitYield(state)>0 && !loan ? ["#legacy","Review exit rewards"] : null;
+  const tracker = element("jobTracker");
+  tracker.hidden = p.current === null || done;
+  if (!tracker.hidden) {
+    const [goal,,target] = stories[p.current];
+    labelText(tracker,`${goal} · ${Math.floor(p.counts[p.current])}/${target} →`);
+  }
   cue.hidden = !opportunity;
   if (opportunity) {
     cue.dataset.jump = opportunity[0];

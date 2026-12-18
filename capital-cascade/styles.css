@@ -402,3 +402,21 @@ button,.tools summary,.issue-head button,.tools>button {min-height:44px}
 @media(max-width:740px) {
   #netWorthValue.long-total {font-size:clamp(1.75rem,8vw,2.75rem)}
 }
+
+
+/* The first two businesses grow out of the same centered street. */
+.neighborhood .titlebar {justify-content:center}
+.neighborhood .main-stage {grid-template-columns:minmax(0,1fr);grid-template-areas:"center" "left" "right" "vault";max-width:580px;margin:auto}
+.neighborhood .site-footer {display:none}
+#shortcuts,.return-earn,.paper>.return-earn {display:none}
+#jobTracker {display:block;background:var(--surface);color:var(--accent);margin:8px auto;width:calc(100% - 32px);min-height:44px}
+#pendingJob {font-size:.86rem;font-weight:650;border-left:3px solid var(--sage);padding-left:9px;color:var(--accent);margin-top:.5rem}
+#street:not(.has-route) .route-art,#street:not(.has-site) .site-art {display:none}
+@media(min-width:1051px) {
+  .neighborhood #shortcuts {display:flex;gap:8px;padding:8px 16px 14px}
+  #shortcuts button {flex:1;min-height:44px}
+  .neighborhood .return-earn {display:block;text-align:center;width:100%;margin-top:12px;min-height:44px}
+}
+@media(max-width:740px) {
+  #jobTracker {width:calc(100% - 26px)}
+}
