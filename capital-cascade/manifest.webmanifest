@@ -1,0 +1,17 @@
+{
+  "name": "Capital Cascade",
+  "short_name": "Cascade",
+  "description": "Deliver papers, start a tax joke website and grow your net worth.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f5f0e8",
+  "theme_color": "#162b22",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

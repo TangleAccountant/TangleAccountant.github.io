@@ -217,6 +217,16 @@
 
     ensurePostFiatNavLink();
 
+    // Older static pages share this navigation helper.
+    var nav = document.querySelector("header nav");
+    if (nav && !nav.querySelector('a[href="/capital-cascade/"]')) {
+        var game = document.createElement("a");
+        game.href = "/capital-cascade/";
+        game.textContent = "Capital Cascade";
+        nav.insertBefore(game, nav.querySelector('a[href="/post-fiat/"]'));
+        game.addEventListener("click", function () { nav.classList.remove("active"); });
+    }
+
     document.addEventListener("click", function (event) {
         var link = event.target.closest("a[href]");
 

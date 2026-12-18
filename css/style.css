@@ -1836,3 +1836,31 @@ a.app-card-badge--live:hover {
         grid-template-columns: 1fr;
     }
 }
+
+/* Capital Cascade */
+#capital-cascade {
+    grid-column: 1 / -1;
+    order: -2;
+    display: grid;
+    grid-template-columns: 2fr 3fr;
+    gap: 1.5rem;
+    align-items: center;
+    background: linear-gradient(135deg, #fff, var(--lightest-green));
+}
+.cascade-art {
+    display: grid;
+    place-items: center;
+    min-height: 235px;
+    border-radius: var(--radius);
+    background: url(/capital-cascade/art/ui/capital-vista.webp) center/cover,
+                linear-gradient(#cde9af, var(--sage));
+}
+#capital-cascade .cascade-art img { width: 175px; height: auto; margin: 0; }
+#capital-cascade p:last-child { font-size: .85rem; margin: 1rem 0 0; }
+@media (max-width: 900px) {
+    #capital-cascade { grid-template-columns: 1fr; }
+}
+@media (min-width: 769px) and (max-width: 1040px) {
+    header:has(a[href="/capital-cascade/"]) { padding-inline: 1rem; }
+    nav:has(a[href="/capital-cascade/"]) a { padding-inline: .45rem; }
+}

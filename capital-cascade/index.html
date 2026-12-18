@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Capital Cascade | Funny Man Finance</title>
+    <link rel="canonical" href="https://funnymanfinance.com/capital-cascade/" />
+    <meta
+      name="description"
+      content="Deliver papers, launch a tax joke website and grow your net worth in this idle finance game."
+    />
+    <meta name="theme-color" content="#162b22" />
+    <meta property="og:title" content="Capital Cascade" />
+    <meta
+      property="og:description"
+      content="From paper routes to lunar real estate. Can you balance the books?"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="stylesheet" href="styles.css?v=2.3.0" />
+  </head>
+  <body>
+    <div id="hoverTooltip" class="hover-tooltip-layer" hidden></div>
+    <header class="masthead">
+      <div class="mast-inner">
+        <a class="publisher" href="/" aria-label="Funny Man Finance home">Funny Man Finance</a>
+        <div class="tools">
+          <details id="options">
+            <summary>Options</summary>
+            <div class="menu">
+              <button id="statsToggle">Run stats</button>
+              <button id="saveButton">Save now</button>
+              <button id="darkModeToggle">Dark mode</button>
+              <button id="soundToggle">Sound</button>
+              <button id="exportButton">Export</button>
+              <button id="importButton">Import</button>
+              <button id="resetButton">Hard reset</button>
+              <small>Autosaves every 15 seconds in this browser. Export a code to move your run.</small>
+            </div>
+          </details>
+        </div>
+      </div>
+    </header>
+    <div id="saveStatus" role="alert" hidden></div>
+    <main class="app-shell">
+      <div class="titlebar">
+        <h1>Capital <i>Cascade</i></h1>
+        <div class="wire"><span class="label">Market wire</span>
+          <span id="newsTickerText">My accountant called me a liability. At least I’m on the books.</span>
+        </div>
+      </div>
+      <div class="main-stage">
+        <aside class="lane lane-left">
+          <section id="paper" class="panel paper" tabindex="-1">
+            <div class="issue-head">
+              <button id="previous" aria-label="Previous client">‹</button>
+              <h2>Side jobs</h2>
+              <button id="next" aria-label="Next client">›</button>
+            </div>
+            <small id="folio"></small>
+            <h3 id="cover"></h3>
+            <button id="story0"><b></b><small></small><em></em></button>
+            <button id="story1"><b></b><small></small><em></em></button>
+            <p id="assignment"></p>
+            <button id="pause" hidden>Pause job</button>
+            <button id="print" class="primary" hidden>Collect job bonus</button>
+            <details><summary>How jobs pay</summary>
+              <p>One job at a time. Collect to bank +2% cashflow forever and a perk for the next matching contract. The preview follows your progress until you collect. Unused perks roll over to your next cycle.</p>
+            </details>
+          </section>
+          <section class="panel event-panel" id="market" tabindex="-1">
+            <div class="panel-head compact-head">
+              <div>
+                <p class="eyebrow">Live opportunities</p>
+                <h2>Market window</h2>
+              </div>
+              <p id="eventPanelNote" class="panel-note"></p>
+            </div>
+            <div id="eventCard" class="event-card event-card-idle"></div>
+          </section>
+
+          <section class="panel status-panel">
+            <div class="status-grid">
+              <article class="status-chip">
+                <span class="label">Influence</span>
+                <strong id="influenceValue">0</strong>
+              </article>
+              <article class="status-chip">
+                <span class="label">Cycle</span>
+                <strong id="cycleValue">1</strong>
+              </article>
+              <article class="status-chip">
+                <span class="label">Run Stage</span>
+                <strong id="runStageValue">Bootstrap</strong>
+              </article>
+              <article class="status-chip">
+                <span class="label">Legacy Bonus</span>
+                <strong id="permanentBonusValueTop">x1.00</strong>
+              </article>
+              <article class="status-chip">
+                <span class="label">Milestones</span>
+                <strong id="milestoneCountValue">0 / 10</strong>
+              </article>
+              <article class="status-chip status-chip-wide">
+                <span class="label">Lead Engine</span>
+                <strong id="leadVentureValue">Manual deal flow</strong>
+              </article>
+              <article class="status-chip status-chip-wide">
+                <span class="label">Event Deck</span>
+                <strong id="eventDeckTopValue">1 type</strong>
+              </article>
+            </div>
+          </section>
+
+          <section class="panel prestige-panel" id="legacy" tabindex="-1">
+            <div class="panel-head compact-head">
+              <div>
+                <p class="eyebrow">Legacy Engine</p>
+                <h2>Ascend</h2>
+              </div>
+              <p id="prestigePanelNote" class="panel-note"></p>
+            </div>
+
+            <div class="prestige-deck">
+              <article id="exitChamber" class="prestige-tile">
+                <div class="prestige-art prestige-art-exit" aria-hidden="true"></div>
+                <div class="prestige-copy-block">
+                  <span class="label">Exit Yield</span>
+                  <strong id="exitYieldValue">0 influence</strong>
+                  <span id="availableInfluenceValue" class="mini-copy">0 unallocated</span>
+                  <span id="permanentBonusValue" class="mini-copy">x1.00 passive</span>
+                </div>
+                <button id="prestigeButton" class="secondary-button" type="button">Execute Exit</button>
+                <p id="exitResultPreview" class="prestige-result-preview"></p>
+              </article>
+
+              <article id="ipoChamber" class="prestige-tile prestige-tile-ipo">
+                <div class="prestige-art prestige-art-ipo" aria-hidden="true"></div>
+                <div class="prestige-copy-block">
+                  <span class="label">IPO Chamber</span>
+                  <strong id="ipoInfluenceDisplay">0 / 500</strong>
+                  <span id="equityValue" class="mini-copy">0</span>
+                </div>
+                <button id="ipoButton" class="ipo-button" type="button" disabled>Need 500 influence</button>
+                <p id="ipoResultPreview" class="prestige-result-preview prestige-result-ipo"></p>
+              </article>
+            </div>
+          </section>
+        </aside>
+
+        <section class="lane lane-center">
+          <section class="panel deal-panel" id="deal" tabindex="-1">
+            <div class="wealth">
+              <div class="split"><span class="label">Net worth</span><button id="books" aria-controls="sheet" aria-expanded="false">Balance sheet ▾</button></div>
+              <strong id="netWorthValue">$0</strong>
+              <div class="split worth-line"><span id="growth"></span><span id="feedback" role="status" hidden></span><b id="goal"></b></div>
+              <progress id="worthBar" max="1" value="0" aria-label="Net worth goal"></progress>
+              <span class="sr-only" id="notice" role="status"></span>
+            </div>
+            <div class="cash">
+              <div><span class="label">Spendable cash</span><strong id="manualCapitalValue">$0</strong></div>
+              <div><span class="label">Cashflow</span><strong id="flow"></strong></div>
+            </div>
+            <section id="sheet" hidden class="panel" aria-labelledby="sheetHeading">
+              <div class="split sheet-head"><h2 id="sheetHeading">Balance sheet</h2><button id="done" aria-label="Collapse balance sheet">−</button></div>
+              <p>Buying swaps cash for assets. Income raises equity. Interest lowers it.</p>
+              <div id="ledgerRows"></div>
+              <small>At cost or legacy value. Influence and IPO shares have no cash value.</small>
+              <details id="bank" hidden tabindex="-1">
+                <summary>Bank of Questionable Interest · loans</summary>
+                <p>Borrowing adds equal cash and debt. Buy businesses yourself. Pay early to save interest. Interest pauses while away. No exit or IPO while in debt.</p>
+                <p>Simple interest on unpaid principal. At maturity the bank takes cash up to the debt. Short? Bankruptcy freezes interest and takes half of future income until clear. You keep every business.</p>
+                <div id="offers">
+                  <article><p id="bridgeTerms"></p><button id="bridge"></button></article>
+                  <article><p id="moonTerms"></p><button id="moon"></button></article>
+                </div>
+                <p id="loanInfo"></p><button id="pay" class="primary"></button>
+              </details>
+            </section>
+            <div class="capital-stage">
+              <button id="dealButton" class="deal-button" type="button">
+                <svg id="street" viewBox="0 0 520 176" aria-hidden="true">
+                  <defs>
+                    <g id="home" stroke="#214839" stroke-width="2.5" stroke-linejoin="round">
+                      <path d="M16 107V40H131V107Z" fill="currentColor"/>
+                      <path d="M106 32V7H119V36M5 46L73 2L142 46Z" fill="#346854"/>
+                      <path d="M22 46L73 13L125 46Z" fill="#fff8dc"/>
+                      <circle cx="73" cy="32" r="7" fill="#a4d6cb"/>
+                      <path d="M58 107V60Q73 47 88 60V107Z" fill="#226754"/>
+                      <circle cx="81" cy="82" r="2" fill="#ffbb59"/>
+                      <path d="M26 58H47V85H26ZM98 58H119V85H98Z" fill="#f8ffff"/>
+                      <path d="M36 58V85M26 71H47M108 58V85M98 71H119M53 105H93" fill="none"/>
+                      <path d="M2 108Q-1 90 15 94Q29 74 40 95Q53 93 50 108Z" fill="#6cba82"/>
+                    </g>
+                    <g id="tree"><path d="M0 125V77" stroke="#614836" stroke-width="8"/><ellipse cy="68" rx="25" ry="40" fill="#3e8c60"/><ellipse cx="-6" cy="58" rx="19" ry="29" fill="#78bb70"/></g>
+                  </defs>
+                  <circle cx="335" cy="30" r="22" fill="#ffdc81"/>
+                  <path d="M0 76Q50 26 179 70T520 56V135H0" fill="#a5d5a8"/>
+                  <path d="M149 23q2-9 13-8q12-23 30 0q13-3 16 8ZM392 21q0-8 10-7q12-21 23 0q12-4 16 7Z" fill="#fff" opacity=".8"/>
+                  <use href="#tree" x="8"/><use href="#tree" x="171" y="6"/><use href="#tree" x="347"/><use href="#tree" x="514"/>
+                  <rect y="115" width="520" height="61" fill="#85c782"/>
+                  <path d="M92 119L84 156M260 119V156M430 119L438 156" stroke="#fff1cd" stroke-width="30"/>
+                  <use href="#home" x="18" y="19" color="#fff5d8"/>
+                  <use href="#home" x="187" y="19" color="#ffc78c"/>
+                  <use href="#home" x="357" y="19" color="#bde6dc"/>
+                  <path d="M0 148H520V176H0" fill="#ffedce"/>
+                  <path d="M0 171H520" stroke="#e6ceaa" stroke-width="5"/>
+                  <g id="runner" transform="translate(49 0)">
+                    <ellipse cx="0" cy="160" rx="23" ry="4" fill="#234435" opacity=".2"/>
+                    <g class="stride" stroke="#172f29" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+                      <path class="leg" d="M0 138l7 5-3 13h6" fill="none" stroke-width="6"/>
+                      <path class="leg back" d="M0 138l7 5-3 13h6" fill="none" stroke-width="6"/>
+                      <path d="M-9 137l3-20 16-1 1 22Z" fill="#e7783d"/>
+                      <circle cx="6" cy="105" r="13" fill="#ffcf92"/>
+                      <path d="M-8 106Q-10 86 13 92L24 99L-3 100Z" fill="#308469"/>
+                      <path d="M12 105v1M11 111q3 2 6-1M-5 120l-11 6M7 121l9 4 8-8" fill="none"/>
+                      <path d="M-19 127l5-15 6 2-3 16" fill="white"/>
+                      <path d="M-23 122l20 4-3 14-20-5Z" fill="#f4b941"/>
+                      <g class="toss"><rect x="18" y="109" width="19" height="9" rx="2" fill="white" stroke-width="2"/><path d="M26 110v7" stroke="#cf5227"/></g>
+                    </g>
+                  </g>
+                </svg>
+                <small id="dealButtonValue">Deliver paper · +$1</small>
+              </button>
+              <div class="streak"><span id="comboHint"></span><progress id="chain" max="1" value="0" aria-label="Combo time left"></progress></div>
+            </div>
+            <div class="contract">
+              <div class="split"><span class="label">Next contract</span><small id="signed"></small></div>
+              <div class="split"><h2 id="objective" aria-live="polite"></h2><button id="order" class="primary" aria-describedby="hint"></button></div>
+              <progress id="goalBar" value="0" max="1" aria-label="Contract progress"></progress>
+              <p id="hint"></p>
+              <div id="rewards" hidden><button id="cash" class="primary"></button><button id="retain">+10% cashflow this cycle</button></div>
+            </div>
+            <button id="debtAlert" aria-controls="bank" hidden></button>
+            <button id="cue" aria-live="polite" data-jump="#paper" hidden></button>
+            <div class="click-upgrade-row">
+              <div id="clickLevelInfo" class="click-level-info">
+                <span class="label">Click Level 0</span>
+                <strong>Base: $1.00</strong>
+              </div>
+              <button id="clickUpgradeBtn" class="buy-button click-upgrade-btn" type="button">Upgrade Click</button>
+            </div>
+          </section>
+
+          <section class="panel center-ribbon">
+            <div class="center-ribbon-actions">
+              <button id="wheelButton" class="control-button ribbon-button" type="button">Board Meeting (Ready!)</button>
+              <button
+                id="dailyRewardButton"
+                class="control-button ribbon-button"
+                type="button"
+                onclick="checkDailyReward()"
+              >
+                Daily Reward
+              </button>
+              <button id="autoClickToggle" class="control-button ribbon-button" type="button" style="display: none">
+                Auto: OFF
+              </button>
+            </div>
+
+            <div id="boostBar" hidden><div id="boostTimer"></div></div>
+            <details id="audit" hidden>
+              <summary>Trial Balance · daily receipt puzzle</summary>
+              <p id="auditMemo" role="status"></p>
+              <b id="auditPrize"></b><div id="receipts"></div>
+            </details>
+            <button id="credit" aria-controls="bank" hidden>Compare loans</button>
+            <details><summary>How to play &amp; shortcuts</summary>
+              <p>Deliver papers or press Space. Keep gaps under 1.5 seconds to build a streak. Each tap also pays 4% of a second of cashflow before the combo multiplier.</p>
+              <p>Buy ventures to earn while away. Sign contracts by owning 1 and 5 of each venture. Pick cash or a cycle bonus. At 5, 10, 25, 50 and 100 units, that venture produces ×1.5, ×2, ×3, ×5 and ×8.</p>
+              <p>Claim bonuses and try side jobs. After $3,000 earned, your first exit can fund permanent upgrades in Influence. Exits restart contracts. Completed jobs stay.</p>
+              <p>1–9 buy ventures in store order. B changes order size for ventures and click levels. S saves, M toggles sound, D switches theme. Choose Options to export or import.</p>
+            </details>
+          </section>
+        </section>
+
+        <aside class="lane lane-right">
+          <section class="panel ventures-panel" id="store" tabindex="-1">
+            <div class="panel-head compact-head">
+              <div>
+                <p class="eyebrow">Store</p>
+                <h2>Businesses</h2>
+              </div>
+              <button id="buyModeToggle">Buy ×1</button><button id="ventureToggle" class="section-toggle" type="button">All</button>
+            </div>
+            <p id="venturePanelNote" class="panel-note"></p>
+            <div id="ventureList" class="store-list"></div>
+          </section>
+          <section class="panel upgrades-panel">
+            <div class="panel-head compact-head">
+              <div>
+                <p class="eyebrow">Research</p>
+                <h2>Upgrades</h2>
+              </div>
+              <button id="upgradeToggle" class="section-toggle" type="button">All</button>
+            </div>
+            <p id="upgradePanelNote" class="panel-note"></p>
+            <div id="upgradeList" class="upgrade-strip"></div>
+          </section>
+
+        </aside>
+
+        <section class="vault-workspace" id="workspace" tabindex="-1">
+          <div class="vault-tab-rail" role="tablist" aria-label="Capital Cascade workspace tabs">
+            <button class="vault-tab-button is-active" type="button" role="tab" aria-selected="true" data-vault-tab="influence">Influence</button>
+            <button class="vault-tab-button" type="button" role="tab" aria-selected="false" data-vault-tab="milestones">Milestones</button>
+            <button class="vault-tab-button" type="button" role="tab" aria-selected="false" data-vault-tab="vault">Vault</button>
+            <button class="vault-tab-button" type="button" role="tab" aria-selected="false" data-vault-tab="activity">Activity</button>
+            <button class="vault-tab-button" type="button" role="tab" aria-selected="false" data-vault-tab="forecast">Forecast</button>
+          </div>
+
+          <div class="vault-tab-panels">
+            <section class="vault-tab-panel is-active" data-vault-panel="influence">
+              <section class="panel influence-panel">
+                <div class="panel-head compact-head">
+                  <div>
+                    <p class="eyebrow">Influence Tree</p>
+                    <h2>Legacy Nodes</h2>
+                  </div>
+                  <button id="influenceToggle" class="section-toggle" type="button">All</button>
+                </div>
+                <p id="influencePanelNote" class="panel-note"></p>
+                <div id="influenceTree" class="icon-grid"></div>
+              </section>
+            </section>
+
+            <section class="vault-tab-panel" data-vault-panel="milestones">
+              <section class="panel milestone-panel">
+                <div class="panel-head compact-head">
+                  <div>
+                    <p class="eyebrow">Milestones</p>
+                    <h2>Banner Case</h2>
+                  </div>
+                  <button id="milestoneToggle" class="section-toggle" type="button">All</button>
+                </div>
+                <p id="milestonePanelNote" class="panel-note"></p>
+                <div id="milestoneList" class="icon-grid icon-grid-large"></div>
+              </section>
+            </section>
+
+            <section class="vault-tab-panel" data-vault-panel="vault">
+              <section class="panel trophies-panel">
+                <div class="stack-panels">
+                  <section>
+                    <div class="panel-head compact-head">
+                      <div>
+                        <p class="eyebrow">Achievements</p>
+                        <h2>Trophy Wall</h2>
+                      </div>
+                      <button id="achievementToggle" class="section-toggle" type="button">All</button>
+                    </div>
+                    <p id="achievementPanelNote" class="panel-note"></p>
+                    <p id="achievementCount" class="panel-note panel-note-highlight">0 / 0</p>
+                    <div id="achievementList" class="icon-grid"></div>
+                  </section>
+
+                  <section>
+                    <div class="panel-head compact-head">
+                      <div>
+                        <p class="eyebrow">Synergies</p>
+                        <h2>Combination Rack</h2>
+                      </div>
+                      <button id="synergyToggle" class="section-toggle" type="button">All</button>
+                    </div>
+                    <p id="synergyPanelNote" class="panel-note"></p>
+                    <div id="synergyList" class="icon-grid"></div>
+                  </section>
+                </div>
+              </section>
+            </section>
+
+            <section class="vault-tab-panel" data-vault-panel="activity">
+              <aside class="panel activity-panel">
+                <div class="panel-head compact-head">
+                  <div>
+                    <p class="eyebrow">Activity</p>
+                    <h2>Deal Tape</h2>
+                  </div>
+                  <button id="activityToggle" class="section-toggle" type="button">All</button>
+                </div>
+                <p id="activityPanelNote" class="panel-note"></p>
+                <div id="ownedUpgradeReview" class="owned-upgrade-review"></div>
+                <div id="activityLog" class="activity-log"></div>
+                <div class="activity-actions">
+                  <button id="footerDailyRewardButton" class="ghost-button" type="button" onclick="checkDailyReward()">Claim Daily</button>
+                </div>
+              </aside>
+            </section>
+
+            <section class="vault-tab-panel" data-vault-panel="forecast">
+              <section class="panel summary-panel">
+                <div class="panel-head compact-head">
+                  <div>
+                    <p class="eyebrow">Run Outlook</p>
+                    <h2>Forecast</h2>
+                  </div>
+                </div>
+
+                <div class="summary-block">
+                  <span class="label">Active Edges</span>
+                  <div id="activeEdgeList" class="summary-list"></div>
+                </div>
+
+                <div class="summary-grid">
+                  <article class="summary-card">
+                    <span class="label">Next Unlock</span>
+                    <strong id="nextUnlockValue">-</strong>
+                  </article>
+                  <article class="summary-card">
+                    <span class="label">Event Deck</span>
+                    <strong id="eventPoolValue">1 type unlocked</strong>
+                  </article>
+                  <article class="summary-card">
+                    <span class="label">Next Milestone</span>
+                    <strong id="nextMilestoneValue">-</strong>
+                  </article>
+                  <article class="summary-card">
+                    <span class="label">Exit Target</span>
+                    <strong id="nextExitValue">-</strong>
+                  </article>
+                  <article class="summary-card">
+                    <span class="label">Starting Capital</span>
+                    <strong id="startupCapitalValue">$0</strong>
+                  </article>
+                  <article class="summary-card">
+                    <span class="label">Offline Rate</span>
+                    <strong id="offlineRateValue">70%</strong>
+                  </article>
+                  <article class="summary-card summary-card-wide">
+                    <span class="label">Market Depth</span>
+                    <strong id="marketDepthValue">Level 0 (+0%)</strong>
+                  </article>
+                </div>
+              </section>
+            </section>
+          </div>
+        </section>
+      </div>
+
+      <section id="statsPanel" class="panel stats-panel" hidden></section>
+
+      <footer class="site-footer">
+        <div class="footer-card">
+          <span class="label">Build</span>
+          <strong>Capital Cascade <span id="footerVersionValue">v2.3.0</span></strong>
+        </div>
+        <div class="footer-card">
+          <span class="label">Release Date</span>
+          <strong id="releaseDateValue">2026-12-18</strong>
+        </div>
+        <div class="footer-card">
+          <span class="label">Storage</span>
+          <strong>Saved in this browser · <a href="/accountingjokes/">More accounting jokes</a></strong>
+        </div>
+      </footer>
+    </main>
+
+    <nav class="mobile-nav" aria-label="Game">
+      <div class="split"><strong id="balance"></strong><button id="miniDeal" class="primary"></button></div>
+      <div class="jump">
+        <button data-jump="#deal">Earn</button>
+        <button data-jump="#store">Store</button>
+        <button id="newsJump" data-jump="#paper">Jobs</button>
+        <button id="eventJump" data-jump="#market">Market</button>
+        <button data-jump="#legacy">Exit</button>
+        <button data-jump="#workspace">Vault</button>
+      </div>
+    </nav>
+    <script src="ledger.js?v=2.3.0"></script>
+    <script src="app.js?v=2.3.0"></script>
+  </body>
+</html>
