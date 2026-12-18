@@ -1,0 +1,113 @@
+/* A small admission ticket beside the archive, with no layout changes to the jokes. */
+.audit-ticket:not([hidden]) {
+    display: grid;
+    grid-template-columns: 4rem 1fr auto;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+    padding: 1rem 1.25rem;
+    border: 1px solid #a4cdb4;
+    border-radius: var(--radius);
+    background: var(--pale-mint);
+}
+.audit-mascot { width: 100%; }
+.audit-ticket h3 { font-size: 2rem; color: var(--forest); margin: 0 0 .15rem; }
+.audit-ticket p { color: var(--forest); font-size: .95rem; line-height: 1.4; margin: 0; }
+.audit-ticket button, #audit-dialog button {
+    font: 700 .93rem/1.35 var(--font-body);
+    min-height: 46px;
+    border-radius: 2rem;
+    border: 1px solid var(--emerald);
+    padding: .7rem 1.1rem;
+    background: transparent;
+    color: var(--emerald);
+    cursor: pointer;
+}
+.audit-ticket button, #audit-dialog .audit-primary { color: white; background: var(--emerald); }
+.audit-ticket button:hover, #audit-dialog button:hover { color: white; background: var(--forest); }
+.audit-ticket button:focus-visible, #audit-dialog :focus-visible { outline: 3px solid #854310; outline-offset: 3px; }
+.audit-ticket button { scroll-margin-block: calc(var(--nav-height) + .5rem); }
+
+#audit-dialog {
+    margin: auto;
+    width: min(33rem, 94vw);
+    max-width: 94vw;
+    max-height: 92dvh;
+    overflow: auto;
+    overscroll-behavior: contain;
+    border: 1px solid #8aad97;
+    border-radius: 20px;
+    background: var(--paper);
+    color: var(--forest);
+    box-shadow: 0 24px 80px #0d241f4a;
+}
+#audit-dialog::backdrop { background: rgb(10 32 25 / 73%); backdrop-filter: blur(5px); }
+html:has(#audit-dialog[open]) { overflow: hidden; }
+.audit-bar, .audit-line, .audit-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .5rem;
+}
+.audit-bar { background: var(--pale-mint); padding: .8rem 1rem .8rem 1.5rem; }
+.audit-bar h2 { font-size: 2rem; margin: 0; color: var(--forest); }
+#audit-dialog #audit-close { min-width: 46px; padding: 0; font-size: 1.55rem; line-height: 1; }
+.audit-body { padding: 1.5rem; }
+.audit-line {
+    font-size: .76rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--emerald);
+    flex-wrap: wrap;
+}
+#audit-marks { display: flex; gap: .5rem; margin: .65rem 0 1.35rem; }
+#audit-marks span {
+    flex: 1;
+    text-align: center;
+    height: 1.5rem;
+    line-height: 1.5rem;
+    border-radius: .4rem;
+    background: var(--sand);
+    font-weight: 700;
+}
+#audit-marks .current { border: 2px solid var(--emerald); background: var(--lightest-green); }
+#audit-marks .correct { color: white; background: var(--emerald); }
+#audit-marks .missed { color: #7a2c16; background: #ffe1c4; }
+@media (prefers-reduced-motion: no-preference) {
+    #audit-answer:not([hidden]) { animation: audit-reveal .18s ease-out; }
+}
+@keyframes audit-reveal { from { opacity: .3; transform: translateY(.25rem); } }
+#audit-instructions { margin-bottom: .6rem; color: #456050; font-size: .92rem; }
+#audit-question, #audit-answer {
+    color: var(--forest);
+    font: 400 clamp(1.9rem, 6vw, 2.65rem)/1.12 var(--font-display);
+    margin: 0;
+    overflow-wrap: anywhere;
+    text-wrap: pretty;
+}
+#audit-answer { margin-top: .8rem; color: var(--emerald); font-style: italic; }
+#audit-dialog #audit-question:focus, #audit-dialog #audit-answer:focus { outline: none; }
+#audit-reveal, .audit-actions { width: 100%; margin-top: 1.6rem; }
+.audit-actions:not([hidden]) { display: grid; grid-template-columns: repeat(2, 1fr); gap: .6rem; }
+#audit-dialog .audit-actions button { padding-inline: .5rem; }
+.audit-foot {
+    flex-wrap: wrap;
+    border-top: 2px dashed #b7cabd;
+    padding: .5rem 1.5rem;
+    color: var(--emerald);
+    font-size: .9rem;
+}
+#audit-dialog #audit-copy { border: 0; padding-inline: 0; text-decoration: underline; text-underline-offset: .25em; }
+#audit-dialog #audit-copy:hover { color: var(--forest); background: transparent; }
+#audit-link { width: 100%; font: inherit; padding: .7rem; }
+@media (max-width: 680px) {
+    .audit-ticket:not([hidden]) { grid-template-columns: 3.25rem 1fr; padding: 1rem; gap: .75rem; }
+    .audit-ticket button { grid-column: 1 / -1; }
+    .audit-ticket h3 { font-size: 1.7rem; }
+    .audit-ticket p { font-size: .88rem; }
+    .audit-body { padding: 1rem; }
+    .audit-foot, .audit-bar { padding-inline: 1rem; }
+    .audit-bar h2 { font-size: 1.75rem; }
+    .audit-line { font-size: .7rem; letter-spacing: .035em; }
+}

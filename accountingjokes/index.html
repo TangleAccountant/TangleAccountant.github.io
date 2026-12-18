@@ -21,6 +21,8 @@
     <meta name="twitter:image" content="https://funnymanfinance.com/images/blog_how_i_made_over_1000_4.jpg">
     <title>Accounting Jokes, Accountant Jokes, and Finance Jokes | Funny Man Finance</title>
     <link rel="stylesheet" href="/css/style.css?v=8910942a6d59">
+    <link rel="stylesheet" href="/accountingjokes/audit.css">
+    <script defer src="/accountingjokes/audit.js"></script>
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-6RSLTND03L"></script>
     <script>
         window.dataLayer = window.dataLayer || [];
@@ -132,6 +134,24 @@
 
         <section class="jokes-content">
             <h2 id="all-jokes" tabindex="-1">72 original jokes</h2>
+            <div class="audit-ticket" hidden>
+                <svg class="audit-mascot" viewBox="0 0 88 94" aria-hidden="true">
+                    <g transform="rotate(-8 44 47)" stroke="#162b22" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+                        <rect x="14" y="9" width="60" height="80" rx="10" fill="#2d6a4f"/>
+                        <rect x="14" y="5" width="60" height="78" rx="10" fill="#fff9e6"/>
+                        <rect x="21" y="13" width="46" height="29" rx="5" fill="#b6ebcd"/>
+                        <path d="M34 22v4m20-4v4m-16 5q6 8 12 0" fill="none"/>
+                        <path d="M22 51h7m10 0h7m-24 10h7m10 0h7m-24 10h7m10 0h7" stroke-width="5"/>
+                        <rect x="56" y="49" width="10" height="24" rx="4" fill="#ffbb60"/>
+                    </g>
+                    <path d="M76 7v13m-6-7h12M4 29h8m-4-4v8" stroke="#246348" stroke-width="3" stroke-linecap="round"/>
+                </svg>
+                <div>
+                    <h3 id="audit-label">Punchline Audit</h3>
+                    <p>Four jokes a day. Can you guess the punchlines?</p>
+                </div>
+                <button type="button" id="audit-play" aria-haspopup="dialog" aria-describedby="audit-label">Play today’s round →</button>
+            </div>
             <ol class="jokes-list">
             <li>
                 Why can't the car payment make any friends?
@@ -483,6 +503,37 @@
             </ul>
         </section>
     </main>
+
+    <dialog id="audit-dialog" aria-labelledby="audit-name" aria-describedby="audit-instructions">
+        <div class="audit-bar">
+            <h2 id="audit-name">Punchline Audit</h2>
+            <button id="audit-close" type="button" aria-label="Close Punchline Audit">×</button>
+        </div>
+        <div class="audit-body">
+            <div class="audit-line">
+                <span id="audit-set"></span>
+                <span id="audit-progress"></span>
+            </div>
+            <div id="audit-marks" aria-hidden="true"></div>
+            <p id="audit-instructions">Guess out loud or in your head. Keep your own score.</p>
+            <h3 id="audit-question" tabindex="-1" aria-describedby="audit-progress"></h3>
+            <p id="audit-answer" tabindex="-1" hidden></p>
+            <button id="audit-reveal" class="audit-primary" type="button">Reveal punchline</button>
+            <div class="audit-actions" id="audit-grade" hidden>
+                <button type="button" id="audit-miss">Missed it</button>
+                <button type="button" id="audit-hit" class="audit-primary">Got it right</button>
+            </div>
+            <div class="audit-actions" id="audit-finish" hidden>
+                <button type="button" id="audit-replay">Play again</button>
+                <button type="button" id="audit-next" class="audit-primary">Next round →</button>
+            </div>
+        </div>
+        <div class="audit-foot">
+            <button id="audit-copy" type="button">Copy round link</button>
+            <span role="status" id="audit-status"></span>
+            <input type="text" aria-label="Round link to copy" id="audit-link" readonly hidden>
+        </div>
+    </dialog>
 
     <footer class="site-footer">
         <div class="footer-links">
