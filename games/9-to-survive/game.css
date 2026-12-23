@@ -1475,16 +1475,32 @@ footer,
 .svBack {
   display: inline-flex;
   align-items: center;
+  flex-shrink: 0;
   gap: 0.28em;
-  color: #14604b;
-  min-height: 2.65em;
+  min-height: clamp(36px, 9vmin, 44px);
+  padding: 0.4em 0.65em;
+  border: 2px solid var(--ink);
+  border-radius: 0.75em;
+  background: var(--mint);
+  color: var(--ink);
   font-weight: 1000;
-  padding-right: 0.75em;
-  border-right: 2px solid var(--line);
   text-decoration: none;
+  touch-action: manipulation;
+  box-shadow: inset 0 -3px #14604b33;
 }
-.svBack:is(:hover, :focus-visible) {
+.svBack:hover {
+  background: #adffd6;
   text-decoration: underline;
+}
+.svBack:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+header .svBack:focus-visible {
+  outline-color: #65e6ff;
+}
+header .svBack:not([href]) {
+  display: none;
 }
 #svCount {
   color: #38645f;

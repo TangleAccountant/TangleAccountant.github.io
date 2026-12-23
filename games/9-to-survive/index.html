@@ -6,10 +6,16 @@
 <link rel="canonical" href="https://funnymanfinance.com/games/9-to-survive/">
 <link rel="up" href="/games/">
 <meta name="theme-color" content="#132f26">
-<link rel="stylesheet" href="game.css">
+<link rel="stylesheet" href="game.css?v=d86e3537dfcb">
 <body><main id="app" class="survival home">
 <header>
+<div class="actions">
+<a id="board-exit" class="svBack" aria-label="Back to Games">
+  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19 5 12l7-7M19 12H5"/></svg>
+  Games
+</a>
 <button data-act="hq" class="brand" title="Choose a floor"><em>9 TO <i>SURVIVE</i></em><span></span></button>
+</div>
 <section id="status"><div class="metric" id="wave"></div><div class="metric" id="cash"></div><div class="metric" id="lives"></div><button class="metric" id="incoming" data-act="intel" title="Enemy counts and team attacks"></button><button class="metric" id="crisis" data-act="help"></button></section>
 <div class="actions" id="tools"></div>
 </header>
@@ -20,4 +26,28 @@
 <aside id="panel"></aside></section>
 <footer><button id="brief" data-act="intel"></button><div id="time" class="actions"></div><button class="primary" id="go" data-act="go"></button></footer>
 <div id="celebrate"></div><div id="overlay" hidden><div id="dialog" role="dialog" aria-modal="true"></div></div>
-</main><script src="game.js"></script><noscript>Enable JavaScript to play 9 TO SURVIVE. <a href="/games/">All games</a></noscript></body></html>
+</main>
+<script>
+  // Use the same optional site destination as the floor picker.
+  const games = document.querySelector('link[rel="up"]');
+  if (games) {
+    const exit = document.getElementById('board-exit');
+    exit.href = games.href;
+    // Don't let the game's placement and pause shortcuts consume link keys.
+    exit.addEventListener('keydown', event => {
+      if (event.key === 'Enter' || event.key === ' ') event.stopPropagation();
+    });
+
+    // The floor picker is rebuilt each time it opens. Cover both links.
+    document.getElementById('app').addEventListener('click', event => {
+      if (!event.target.closest('a.svBack') || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      const app = event.currentTarget;
+      if (app.classList.contains('home')) return;
+      const practice = new URLSearchParams(location.search).has('playtest');
+      if (!practice && !app.classList.contains('combat')) return;
+      const warning = practice ? 'Practice runs are not saved.' : 'You will lose progress within this wave.';
+      if (!window.confirm('Return to Games? ' + warning)) event.preventDefault();
+    });
+  }
+</script>
+<script src="game.js"></script><noscript>Enable JavaScript to play 9 TO SURVIVE. <a href="/games/">All games</a></noscript></body></html>
