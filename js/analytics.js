@@ -40,9 +40,10 @@
     // listeners, preserving additional destinations and keyboard reading order.
     function alignNavigation() {
         var nav = document.querySelector("header nav");
-        if (!nav) return;
+        if (!nav || nav.querySelector('#games-menu')) return;
         var items = [
-            ["/", "Home"], ["/#projects", "Projects"], ["/accountingjokes/", "Accounting Jokes"],
+            ["/", "Home"], ["/#projects", "Projects"], ["/games/", "Games"],
+            ["/accountingjokes/", "Accounting Jokes"],
             ["/capital-cascade/", "Capital Cascade"], ["/blog/", "Blog"],
             ["/zen-poke/", "Zen Poke"], ["/post-fiat/", "Post Fiat"], ["/contact/", "Contact"]
         ];

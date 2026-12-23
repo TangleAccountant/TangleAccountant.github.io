@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#132f26">
+    <title>Klondike Solitaire | Funny Man Finance</title>
+    <meta name="description" content="Play Klondike Solitaire for free in your browser. Build four suits from ace to king. Choose draw one or draw three. Try the Daily Deal or start a regular game.">
+    <link rel="canonical" href="https://funnymanfinance.com/games/card-games/klondike/">
+    <link rel="icon" href="/hidden-euchre/hidden-card.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/games/site.css">
+    <link rel="stylesheet" href="../table.css">
+    <link rel="stylesheet" href="../solitaire.css">
+    <script defer src="/js/navigation.js"></script>
+    <script defer src="../table.js"></script>
+    <script defer src="../solitaire.js"></script>
+    <script defer src="../play.js"></script>
+</head>
+<body class="card-table" data-game="klondike">
+    <header>
+        <a href="/" class="site-logo">Funny Man Finance</a>
+        <button type="button" class="menu-toggle" aria-label="Toggle navigation" aria-controls="site-nav" aria-expanded="false">&#9776;</button>
+        <nav id="site-nav" aria-label="Main">
+            <a href="/">Home</a>
+            <a href="/#projects">Projects</a>
+            <a href="/games/">Games</a>
+            <a href="/accountingjokes/">Accounting Jokes</a>
+            <a href="/blog/">Blog</a>
+            <a href="/contact/">Contact</a>
+        </nav>
+    </header>
+    <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+<defs>
+<symbol id="s0" viewBox="0 0 32 32"><path d="M16 30C14 26 1 18 1 10.7 1 1.8 11.5-.5 16 7.4 20.5-.5 31 1.8 31 10.7 31 18 18 26 16 30Z"/></symbol>
+<symbol id="s1" viewBox="0 0 32 32"><path d="M16 0 28 16 16 32 4 16Z"/></symbol>
+<symbol id="s2" viewBox="0 0 32 32"><path d="M14.5 21.7C9.7 30.6-.4 26 1 18.1 1.7 13.8 6.6 11.4 11.3 13.1 3.5 6.1 11.4.5 16 .5s12.5 5.6 4.7 12.6C25.4 11.4 30.3 13.8 31 18.1 32.4 26 22.3 30.6 17.5 21.7C17.7 25.9 19.3 29 22.1 31H9.9c2.8-2 4.4-5.1 4.6-9.3Z"/></symbol>
+<symbol id="s3" viewBox="0 0 32 32"><path d="M16 .3C14 4.2 1 12.8 1 19.6 1 27.3 10.2 29.6 14.6 22.1 14.3 26.5 12.3 29.6 9.7 31H22.3C19.7 29.6 17.7 26.5 17.4 22.1 21.8 29.6 31 27.3 31 19.6 31 12.8 18 4.2 16 .3Z"/></symbol>
+<symbol id="soundIcon" viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9ZM16 8c2.2 2 2.2 6 0 8m3-11c4 4.1 4 9.9 0 14"/></symbol>
+<symbol id="muteIcon" viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9Zm13 .5 5 5m0-5-5 5"/></symbol>
+<symbol id="helpIcon" viewBox="0 0 24 24"><path d="M7.8 8.5a4.2 4.2 0 1 1 7 3.1c-2.2 1.8-2.8 1.3-2.8 3.5" stroke-width="2.4"/><circle cx="12" cy="19.3" r="1.4" fill="currentColor" stroke="none"/></symbol>
+<symbol id="closeIcon" viewBox="0 0 24 24"><path d="M6 6 18 18M18 6 6 18"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10" stroke-width="3.5"/></symbol>
+<symbol id="corner" viewBox="0 0 48 48"><path d="M1 47V20Q1 1 20 1H47M1 30Q2 15 15 15Q15 2 30 1M5 5q9 0 5 5Q5 14 5 5Z" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="m17 17 7 3.5-3.5 3.5z" fill="currentColor"/></symbol>
+</defs>
+</svg>
+    <main>
+        <div class="trim" aria-hidden="true"><svg><use href="#corner"/></svg><svg><use href="#corner"/></svg><svg><use href="#corner"/></svg><svg><use href="#corner"/></svg></div>
+        <div class="table-wrap">
+            <div class="table-top">
+                <a href="/games/card-games/" aria-label="Card Games" title="Card Games"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></svg><span>Card Games</span></a>
+                <h1 id="game-title"><img src="/hidden-euchre/hidden-card.svg" alt="">Klondike Solitaire</h1>
+                <div>
+                    <button type="button" data-cmd="stats" aria-label="Statistics" title="Statistics"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10h3v10zm7 0V4h3v16zm7 0v-7h3v7Z"/></svg></button>
+                    <button type="button" data-cmd="rules" aria-label="How to play" title="How to play"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#helpIcon"/></svg></button>
+                </div>
+            </div>
+            <div class="table-tools" id="tools" role="group" aria-label="Game controls">
+                <button type="button" data-cmd="new"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span id="new-label">New game</span></button>
+                <a href="?daily" id="daily-link">Daily Deal</a>
+                <button type="button" data-cmd="undo" id="undo" aria-label="Undo" title="Undo" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 4-6 6 6 6M3 10h11q7 0 7 9"/></svg><span>Undo</span></button>
+                <button type="button" data-cmd="redo" id="redo" aria-label="Redo" title="Redo" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m16 4 6 6-6 6M21 10H10a4.5 4.5 0 1 0 0 9"/></svg><span>Redo</span></button>
+                <button type="button" data-cmd="hint" id="hint" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17c0-3-4-4-4-9a7 7 0 0 1 14 0c0 5-4 6-4 9Zm1 4h4"/></svg>Hint</button>
+                <button type="button" data-cmd="review" id="review" hidden>What if?</button>
+                <button type="button" data-cmd="settings" id="settings" aria-label="Table settings" title="Table settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3m6 0h9M3 17h9m6 0h3"/><circle cx="9" cy="7" r="3"/><circle cx="15" cy="17" r="3"/></svg></button>
+            </div>
+            <div class="table-tools" id="practice" role="group" aria-label="Practice controls" hidden>
+                <button type="button" data-cmd="leave" id="practice-exit">Exit practice</button>
+                <button type="button" data-cmd="again">Reset</button>
+                <button type="button" data-cmd="choose">Choices</button>
+                <button type="button" data-cmd="hint" id="practice-hint">Hint</button>
+            </div>
+            <p id="mode-info" hidden></p>
+            <p id="storage-warning" role="status" hidden>Browser storage unavailable. Progress stays in this tab only.</p>
+            <div id="notice" hidden><span role="status" id="tip-text"></span><button type="button" aria-label="Dismiss hint" data-cmd="dismiss">×</button></div>
+            <div class="outcome" id="outcome" hidden>
+                <strong id="finish-label"></strong>
+                <button class="action" type="button" data-cmd="result">View result</button>
+            </div>
+            <div id="board"><noscript>Enable JavaScript to play.</noscript></div>
+        </div>
+    </main>
+    <dialog id="sheet" aria-labelledby="dialog-title">
+        <button type="button" class="close-sheet" data-cmd="close" aria-label="Close">×</button>
+        <h2 id="dialog-title"></h2>
+        <div id="dialog-body"></div>
+    </dialog>
+</body>
+</html>

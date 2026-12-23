@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#132f26">
+    <title>Card Games | Funny Man Finance</title>
+    <meta name="description" content="Play free solitaire, classic card games, and Hidden Euchre. Try a new Daily Deal each day, save a game, and track your wins on this device.">
+    <link rel="canonical" href="https://funnymanfinance.com/games/card-games/">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="stylesheet" href="/games/site.css">
+    <link rel="stylesheet" href="/games/games.css">
+    <script defer src="/js/navigation.js"></script>
+    <script defer src="library.js"></script>
+    <script defer src="/js/analytics.js?v=ee7ccad78094"></script>
+</head>
+<body class="portfolio-home games-page">
+    <header>
+        <a href="/" class="site-logo">Funny Man Finance</a>
+        <button type="button" class="menu-toggle" aria-label="Toggle navigation" aria-controls="site-nav" aria-expanded="false">&#9776;</button>
+        <nav id="site-nav" aria-label="Main">
+            <a href="/">Home</a>
+            <a href="/#projects">Projects</a>
+            <a href="/games/">Games</a>
+            <a href="/accountingjokes/">Accounting Jokes</a>
+            <a href="/blog/">Blog</a>
+            <a href="/contact/">Contact</a>
+        </nav>
+    </header>
+    <main>
+        <div class="home-intro">
+            <div class="home-wrap library-heading">
+                <div>
+                    <a class="all-games-link" href="/games/"><span aria-hidden="true">←</span> All games</a>
+                    <h1>Card Games</h1>
+                    <p class="deck-intro">Play a hand. Go back to a tough choice and see how another play turns out.</p>
+                    <a id="resume-game" hidden></a>
+                </div>
+                <div class="daily-desk">
+                    <a class="daily-pick" href="klondike/?daily">
+                        <span class="date-stamp" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 2v6m10-6v6M3 11h18M9 16h6"/></svg></span>
+                        <span><strong id="daily-title">Daily Deal</strong><span id="daily-action">Play Klondike</span></span>
+                        <span class="daily-arrow" aria-hidden="true">→</span>
+                    </a>
+                    <button type="button" id="open-ledger" aria-haspopup="dialog"><b>Daily Ledger</b><span id="ledger-progress">All eight deals</span><span aria-hidden="true">↗</span></button>
+                </div>
+            </div>
+        </div>
+
+        <div class="home-wrap deck-library">
+            <nav aria-label="Card game categories" class="category-links">
+                <a href="#solitaire">Solitaire</a><a href="#classics">Classic Card Games</a><a href="#originals">Funny Man Originals</a>
+            </nav>
+            <section id="solitaire" class="collection" aria-labelledby="solitaire-label">
+                <h2 id="solitaire-label">Solitaire</h2>
+                <div class="deck-grid">
+                    <article class="deck-item" data-table="klondike">
+                        <a class="deck-art" href="klondike/" aria-label="Open Klondike Solitaire"><svg aria-hidden="true" viewBox="0 0 360 190"><use href="covers.svg#klondike"/></svg></a>
+                        <div class="deck-info">
+                            <h3>Klondike Solitaire</h3>
+                            <p>Build four suits from ace to king. Choose draw one or draw three.</p>
+                            <div class="deck-links">
+                                <a href="klondike/" class="button-link" aria-label="Play Klondike Solitaire">Play</a>
+                                <a href="klondike/?daily" class="deck-daily" aria-label="Klondike Solitaire Daily Deal"><svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 2v6m10-6v6M3 11h18M9 16h6"/></svg><span>Daily Deal</span></a>
+                            </div>
+                            <small hidden></small>
+                        </div>
+                    </article>
+                    <article class="deck-item" data-table="spider">
+                        <a class="deck-art" href="spider/" aria-label="Open Spider Solitaire"><svg aria-hidden="true" viewBox="0 0 360 190"><use href="covers.svg#spider"/></svg></a>
+                        <div class="deck-info">
+                            <h3>Spider Solitaire</h3>
+                            <p>Clear runs from king to ace in one, two, or four suits.</p>
+                            <div class="deck-links">
+                                <a href="spider/" class="button-link" aria-label="Play Spider Solitaire">Play</a>
+                                <a href="spider/?daily" class="deck-daily" aria-label="Spider Solitaire Daily Deal"><svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 2v6m10-6v6M3 11h18M9 16h6"/></svg><span>Daily Deal</span></a>
+                            </div>
+                            <small hidden></small>
+                        </div>
+                    </article>
+                    <article class="deck-item" data-table="freecell">
+                        <a class="deck-art" href="freecell/" aria-label="Open FreeCell"><svg aria-hidden="true" viewBox="0 0 360 190"><use href="covers.svg#freecell"/></svg></a>
+                        <div class="deck-info">
+                            <h3>FreeCell</h3>
+                            <p>Plan a path through an open deal with four free cells.</p>
+                            <div class="deck-links">
+                                <a href="freecell/" class="button-link" aria-label="Play FreeCell">Play</a>
+                                <a href="freecell/?daily" class="deck-daily" aria-label="FreeCell Daily Deal"><svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 2v6m10-6v6M3 11h18M9 16h6"/></svg><span>Daily Deal</span></a>
+                            </div>
+                            <small hidden></small>
+                        </div>
+                    </article>
+                </div>
+            </section>
+            <section id="classics" class="collection" aria-labelledby="classics-label">
+                <h2 id="classics-label">Classic Card Games</h2>
+                <div class="deck-grid">
+                    <article class="deck-item" data-table="hearts">
+                        <a class="deck-art" href="hearts/" aria-label="Open Hearts"><svg aria-hidden="true" viewBox="0 0 360 190"><use href="covers.svg#hearts"/></svg></a>
+                        <div class="deck-info">
+                            <h3>Hearts</h3>
+                            <p>Dodge the hearts and the queen of spades, or try to shoot the moon.</p>
+                            <div class="deck-links">
+                                <a href="hearts/" class="button-link" aria-label="Play Hearts">Play</a>
+                                <a href="hearts/?daily" class="deck-daily" aria-label="Hearts Daily Deal"><svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 2v6m10-6v6M3 11h18M9 16h6"/></svg><span>Daily Deal</span></a>
+                            </div>
+                            <small hidden></small>
+                        </div>
+                    </article>
+                    <article class="deck-item" data-table="spades">
+                        <a class="deck-art" href="spades/" aria-label="Open Spades"><svg aria-hidden="true" viewBox="0 0 360 190"><use href="covers.svg#spades"/></svg></a>
+                        <div class="deck-info">
+                            <h3>Spades</h3>
+                            <p>Bid with a partner and take just enough tricks to make your contract.</p>
+                            <div class="deck-links">
+                                <a href="spades/" class="button-link" aria-label="Play Spades">Play</a>
+                                <a href="spades/?daily" class="deck-daily" aria-label="Spades Daily Deal"><svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 2v6m10-6v6M3 11h18M9 16h6"/></svg><span>Daily Deal</span></a>
+                            </div>
+                            <small hidden></small>
+                        </div>
+                    </article>
+                    <article class="deck-item" data-table="euchre">
+                        <a class="deck-art" href="euchre/" aria-label="Open Classic Euchre"><svg aria-hidden="true" viewBox="0 0 360 190"><use href="covers.svg#euchre"/></svg></a>
+                        <div class="deck-info">
+                            <h3>Classic Euchre</h3>
+                            <p>Choose trump, play with a partner, or go alone for a four-point sweep.</p>
+                            <div class="deck-links">
+                                <a href="euchre/" class="button-link" aria-label="Play Classic Euchre">Play</a>
+                                <a href="euchre/?daily" class="deck-daily" aria-label="Classic Euchre Daily Deal"><svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 2v6m10-6v6M3 11h18M9 16h6"/></svg><span>Daily Deal</span></a>
+                            </div>
+                            <small hidden></small>
+                        </div>
+                    </article>
+                    <article class="deck-item" data-table="gin-rummy">
+                        <a class="deck-art" href="gin-rummy/" aria-label="Open Gin Rummy"><svg aria-hidden="true" viewBox="0 0 360 190"><use href="covers.svg#gin-rummy"/></svg></a>
+                        <div class="deck-info">
+                            <h3>Gin Rummy</h3>
+                            <p>Make sets and runs, trim your deadwood, and decide when to knock.</p>
+                            <div class="deck-links">
+                                <a href="gin-rummy/" class="button-link" aria-label="Play Gin Rummy">Play</a>
+                                <a href="gin-rummy/?daily" class="deck-daily" aria-label="Gin Rummy Daily Deal"><svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 2v6m10-6v6M3 11h18M9 16h6"/></svg><span>Daily Deal</span></a>
+                            </div>
+                            <small hidden></small>
+                        </div>
+                    </article>
+                    <article class="deck-item" data-table="cribbage">
+                        <a class="deck-art" href="cribbage/" aria-label="Open Cribbage"><svg aria-hidden="true" viewBox="0 0 360 190"><use href="covers.svg#cribbage"/></svg></a>
+                        <div class="deck-info">
+                            <h3>Cribbage</h3>
+                            <p>Choose two cards for the crib, then peg and count your way to 121.</p>
+                            <div class="deck-links">
+                                <a href="cribbage/" class="button-link" aria-label="Play Cribbage">Play</a>
+                                <a href="cribbage/?daily" class="deck-daily" aria-label="Cribbage Daily Deal"><svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 2v6m10-6v6M3 11h18M9 16h6"/></svg><span>Daily Deal</span></a>
+                            </div>
+                            <small hidden></small>
+                        </div>
+                    </article>
+                </div>
+            </section>
+            <section id="originals" class="collection" aria-labelledby="originals-label">
+                <h2 id="originals-label">Funny Man Originals</h2>
+                <article class="card-entry" aria-labelledby="euchre-title">
+                    <a class="card-cover" href="/hidden-euchre/" aria-label="Open the Hidden Euchre table">
+                        <img src="/images/euchre-hand.svg" width="544" height="337" alt="">
+                    </a>
+                    <div class="card-description">
+                        <p class="home-label">Single player · Trick-taking</p>
+                        <h3 id="euchre-title">Hidden Euchre</h3>
+                        <p>Take on the Jester in Euchre with a solitaire twist. Only the bottom card in each of your three columns is free to play. If a nine covers an ace, play the nine to free the ace. You both see every flip.</p>
+                        <div class="card-actions">
+                            <a class="button-link" href="/hidden-euchre/"><svg aria-hidden="true" viewBox="0 0 14 16" width="13" height="15" fill="currentColor"><path d="M1 2q0-2 2-1l10 6q1.4 1 0 2L3 15q-2 1-2-1Z"/></svg>Play Hidden Euchre</a>
+                            <small>Free to play · Saves on this device</small>
+                        </div>
+                    </div>
+                    <details class="quick-rules">
+                        <summary>How to play Hidden Euchre</summary>
+                        <ol>
+                            <li>
+                                <h4>Call trump</h4>
+                                <p>Choose a suit and aim for 7 or 9 of the 12 tricks. If you pass, the Jester must call. If the Jester passes first, you must call.</p>
+                            </li>
+                            <li>
+                                <h4>Play a trick</h4>
+                                <p>The defender leads. Play a bottom card and follow suit if you can. The highest trump wins, or the highest card of the suit led if nobody plays trump.</p>
+                            </li>
+                            <li>
+                                <h4>Reach 7 points</h4>
+                                <p>Make a call of 7 to score 1 point, or a call of 9 to score 3. Miss your call and your opponent earns 2 points. First to 7 points wins the match.</p>
+                            </li>
+                        </ol>
+                    </details>
+                </article>
+            </section>
+        </div>
+    </main>
+    <dialog id="ledger" aria-labelledby="ledger-heading">
+        <button type="button" id="close-ledger" aria-label="Close ledger">×</button>
+        <p class="home-label" id="ledger-date"></p>
+        <h2 id="ledger-heading">Daily Ledger</h2>
+        <p id="ledger-tally"></p>
+        <div id="ledger-games"></div>
+        <p class="ledger-rules">One shuffle per game each day. Only your first finished result counts. Saved in this browser.</p>
+        <p id="ledger-quip"></p>
+    </dialog>
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <a class="site-logo" href="/">Funny Man Finance</a>
+                <p>© 2026 Funny Man Finance / Andrew Worden</p>
+            </div>
+            <nav class="footer-links" aria-label="Footer">
+                <div>
+                    <h2>Explore</h2>
+                    <a href="/#projects">Projects</a>
+                    <a href="/accountingjokes/">Accounting Jokes</a>
+                    <a href="/blog/">Blog</a>
+                    <a href="/contact/">Contact</a>
+                </div>
+                <div>
+                    <h2>Games</h2>
+                    <a href="/games/">All games</a>
+                    <a href="/games/card-games/">Card Games</a>
+                    <a href="/hidden-euchre/">Hidden Euchre</a>
+                    <a href="/capital-cascade/">Capital Cascade</a>
+                    <a href="/accountingjokes/#audit">Punchline Audit</a>
+                </div>
+                <div class="footer-resources">
+                    <h2>Zen Poke</h2>
+                    <a href="/zen-poke/">App overview</a>
+                    <a href="/zen-poke/faq/">FAQ</a>
+                    <a href="/zen-poke/android/">Android</a>
+                    <a href="/support/zen-poke/">Support</a>
+                    <a href="/privacy/zen-poke/">Privacy</a>
+                    <a href="/terms/zen-poke/">Terms</a>
+                </div>
+            </nav>
+        </div>
+    </footer>
+</body>
+</html>

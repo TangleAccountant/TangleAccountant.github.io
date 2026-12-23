@@ -1,0 +1,470 @@
+/* Classic four-seat games. Card position is always relative to your seat. */
+.tt-wrap {
+    --tile: clamp(44px, min(11vw, 8.2dvh), 84px);
+    --face: clamp(48px, min(10vw, 10.6dvh), 92px);
+    max-width: 910px;
+    margin: auto;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+.tt-scores, .tt-round, .tt-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: .5rem;
+}
+.tt-scores {
+    background: linear-gradient(90deg,transparent,#002b2480 15%,#002b2480 85%,transparent);
+    padding: .48rem .25rem;
+    border-block: 1px solid var(--line);
+    font: bold clamp(.95rem,2.3vw,1.25rem)/1.2 var(--serif);
+}
+.tt-scores span { flex: 1; }
+.tt-scores b { color: var(--gold); margin-left: .2em; }
+.tt-scores small { display: block; font: 500 .76rem/1.3 var(--font-body); color: var(--mint); }
+.tt-round {
+    font-size: clamp(.78rem,2vw,.92rem);
+    gap: .3em 1.1em;
+    margin-block: .48rem;
+}
+.tt-round span + span::before {
+    display: inline-block;
+    content: "";
+    width: 5px;
+    height: 5px;
+    background: var(--gold);
+    transform: rotate(45deg);
+    margin: 0 1em .16em 0;
+}
+.tt-field {
+    --cw: var(--tile);
+    height: calc(2.85 * var(--tile) + 98px);
+    max-width: 630px;
+    margin: auto;
+    position: relative;
+    display: grid;
+    place-items: center;
+    isolation: isolate;
+}
+.tt-field::before {
+    position: absolute;
+    content: "";
+    inset: 8% 5%;
+    border-radius: 50% / 48%;
+    box-shadow: inset 0 0 0 1px #f6cd7936, inset 0 0 0 5px #093b3118, inset 0 0 0 6px #f6cd791a;
+    background: radial-gradient(ellipse, #083c2d07, #0438345e);
+    z-index: -1;
+}
+.tt-seat {
+    position: absolute;
+    display: grid;
+    background: #08382f;
+    min-width: 5.65em;
+    border: 1px solid #deefce42;
+    border-radius: 14px;
+    padding: .26rem .6rem;
+    line-height: 1.18;
+    font-size: clamp(.91rem,2.3vw,1rem);
+}
+.tt-seat span { font-size: .81em; color: #ceeddb; margin-top: 2px; }
+.tt-seat.tt-active { background: #06332b; border-color: var(--gold); color: var(--gold); box-shadow: 0 0 0 3px #f8d98613; }
+.tt-seat.tt-p0 { bottom: 0; }
+.tt-seat.tt-p1 { left: 0; }
+.tt-seat.tt-p2 { top: 0; }
+.tt-seat.tt-p3 { right: 0; }
+.tt-caption, .tt-up {
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: .38rem;
+    max-width: min(48%,13rem);
+    color: #e0eddf;
+    font-size: .9rem;
+    line-height: 1.2;
+    text-wrap: balance;
+}
+.tt-caption b { font: bold clamp(1.04rem,4.2vw,1.75rem)/1.1 var(--serif); color: var(--gold); }
+.tt-played { position: absolute; line-height: 0; }
+.tt-played.tt-p0 { transform: translateY(52%); }
+.tt-played.tt-p1 { transform: translateX(-105%); }
+.tt-played.tt-p2 { transform: translateY(-52%); }
+.tt-played.tt-p3 { transform: translateX(105%); }
+.card-table main .tt-won .pcard { box-shadow: 0 0 0 3px var(--gold), 0 0 15px #f7ce78a3; }
+@media (prefers-reduced-motion:no-preference) {
+    .tt-new .pcard { animation: tt-deal .17s ease-out both; }
+    @keyframes tt-deal { from { opacity: .4; transform: scale(.88) translateY(-10px); } }
+}
+.tt-controls { padding: .25rem 0 .1rem; }
+.tt-actions + .tt-actions { margin-top: .5rem; }
+.tt-bids {
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0,1fr));
+    gap: 7px;
+    max-width: 392px;
+}
+.card-table #board .tt-actions .action { padding: .5rem clamp(.48rem,2.9vw,1.1rem); }
+.card-table #board .tt-bids .action { padding: 0; min-height: 42px; }
+.tt-cards .hand { --cw: var(--face); margin-top: .65rem; }
+.tt-receipt { font-size: .83rem; color: var(--mint); }
+.card-table main .tt-legal { box-shadow: 0 0 0 2px var(--gold),0 4px 8px #02272266; }
+.tt-cards .tt-received::after, .tt-wrap .tt-bower::after {
+    content: "";
+    position: absolute;
+    inset: -2px 8% auto;
+    height: 4px;
+    background: #078758;
+    border-radius: 4px;
+}
+.tt-cards .tt-received::after { box-shadow: 0 -2px 0 #91fbab; }
+.card-table main .tt-report {
+    padding: clamp(.85rem,3vw,2rem) 0;
+    width: min(520px,100%);
+    margin: auto;
+    text-align: center;
+}
+.card-table main .tt-report h2 { font: bold 1.7rem var(--serif); color: var(--gold); }
+.tt-report table { width: 100%; border-collapse: collapse; margin: .85rem auto 1rem; color: inherit; }
+.tt-report th, .tt-report td { text-align: center; border-bottom: 1px solid var(--line); color: inherit; padding: .65rem .18rem; }
+.tt-report th:first-child { text-align: left; }
+.tt-report tr > :last-child { font-weight: bold; color: var(--gold); }
+.tt-report .action { margin-top: .8rem; }
+@media (min-width: 845px) and (min-height: 551px) {
+    .tt-bids { max-width: 780px; grid-template-columns: repeat(14,minmax(0,1fr)); }
+}
+@media (max-width: 520px) {
+    .tt-wrap { --face: clamp(44px, 13vw, 63px); }
+    .tt-seat { min-width: 4.45em; padding: .3rem .34rem; font-size: .88rem; }
+    .tt-caption { max-width: 48%; font-size: .83rem; }
+    .card-table main .tt-cards .hand.tt-long {
+        width: 100%;
+        grid-template-columns: repeat(6,minmax(0,1fr)) var(--cw);
+        row-gap: 12px;
+    }
+    .tt-report table { font-size: .9rem; }
+    .tt-bids { gap: 6px 4px; }
+    .tt-actions { gap: 6px; }
+    .card-table #board .tt-actions .action { padding: .5rem .64rem; font-size: .92rem; }
+}
+@media (max-width: 370px) {
+    .tt-wrap { --tile: 40px; }
+    .tt-scores { font-size: .85rem; gap: .2rem; }
+    .tt-seat { font-size: .8rem; }
+    .tt-round { font-size: .74rem; gap: .4rem; }
+    .tt-round span + span::before { margin-right: .4rem; }
+    .tt-report table { font-size: .8rem; }
+    .card-table #board .tt-actions .action { padding: .5rem .4rem; font-size: .84rem; }
+}
+@media (max-height: 740px) {
+    .tt-wrap { --tile: 41px; }
+    .tt-scores { padding-block: .25rem; }
+    .tt-round { margin-block: .24rem; }
+    .tt-field { height: calc(2.85 * var(--tile) + 86px); }
+    .tt-seat { font-size: .82rem; padding-block: .2rem; }
+    .card-table main .tt-cards .hand.tt-long { row-gap: 7px; }
+    .tt-controls { padding: 0; }
+}
+/* The auction has no trick in the middle yet. Flatten the four bids on
+   shorter displays so every bid and the full hand fit together. */
+@media (max-width: 520px) and (max-height: 800px), (max-height: 650px) {
+    .tt-bid .tt-field { height: auto; display: flex; justify-content: center; gap: 5px; margin-block: .6rem; }
+    .tt-bid .tt-caption, .tt-bid .tt-field::before { display: none; }
+    .tt-bid .tt-seat { position: static; flex: 1; min-width: 0; }
+}
+@media (min-height: 741px) and (max-height: 800px) {
+    .tt-wrap { --tile: clamp(43px, min(11vw, 7.25dvh), 58px); }
+    .tt-round { margin-block: .35rem; }
+}
+@media (max-height: 650px) {
+    .tt-pass .tt-field { height: 5.4rem; }
+    .tt-field { height: calc(2.85 * var(--tile) + 60px); }
+    .tt-wrap:not(.tt-bid) .tt-seat:is(.tt-p0, .tt-p2) { display: flex; gap: .45rem; align-items: center; }
+    .tt-wrap:not(.tt-bid) .tt-seat:is(.tt-p0, .tt-p2) span { margin-top: 0; }
+    .tt-pass .tt-field .tt-seat:is(.tt-p0, .tt-p2) { display: none; }
+    .tt-cards .hand { margin-block: 8px 2px; }
+    #board .tt-wrap .play-note { margin-block: .3rem; }
+}
+@media (max-height: 550px) and (min-width: 620px) {
+    .tt-wrap {
+        --tile: 39px; --face: 48px;
+        display: grid;
+        grid-template-columns: minmax(278px,1fr) minmax(0,1fr);
+        column-gap: 1rem;
+        align-items: center;
+    }
+    .tt-field { grid-column: 1; grid-row: 1 / span 4; width: 100%; }
+    .tt-scores { font-size: .88rem; }
+    .tt-round { font-size: .8rem; }
+    .tt-bids { gap: 6px 4px; }
+    .tt-seat { min-width: 4.65em; }
+    .card-table #board .tt-actions .action { padding-inline: .5rem; font-size: .88rem; }
+    .tt-report { grid-column: 1/-1; }
+    .tt-bid .tt-field { grid-row: 3; }
+    .tt-bid .tt-scores, .tt-bid .tt-round { grid-column: 1; }
+    .tt-bid .tt-controls { grid-column: 2; grid-row: 1 / span 2; }
+    .tt-bid .tt-cards { grid-column: 2; grid-row: 3; }
+}
+
+/* Each game has a different decision to make before the first trick. */
+.tt-tray {
+    --cw: min(var(--tile), 12vw);
+    display: grid;
+    place-items: center;
+    gap: .48rem;
+    color: var(--gold);
+    font: bold clamp(1rem, 3.5vw, 1.4rem)/1.15 var(--serif);
+}
+.tt-tray > div { display: flex; gap: 6px; }
+.tt-tray > div > span {
+    width: var(--cw);
+    aspect-ratio: 5 / 7;
+    background: #073a2d66;
+    border-radius: 8px;
+    border: 1px dashed #fbd6829e;
+    display: grid;
+    place-items: center;
+    color: #fce4b9c7;
+}
+.tt-pass .hand button.selected { transform: translateY(-6px); }
+.tt-bags {
+    display: block;
+    height: 4px;
+    width: min(84%, 140px);
+    margin: 5px auto 1px;
+    background: repeating-linear-gradient(to right, transparent 0 calc(10% - 2px), #104435 calc(10% - 2px) 10%),
+        linear-gradient(to right, var(--gold) calc(var(--bags) * 10%), #eff5d240 0);
+    border-radius: 1px;
+}
+.tt-scores .tt-watch { color: #ffda86; font-weight: bold; }
+.tt-watch + .tt-bags { --gold: #ffb272; }
+.tt-up > span:not(.pcard) > b { font: 700 clamp(.9rem, 3.25vw, 1.12rem)/1.25 var(--serif); color: var(--gold); }
+.tt-up span { white-space: nowrap; }
+.tt-round:has(.tt-history) { margin-block: .2rem; gap: .25em .8em; }
+.tt-round:has(.tt-history) span + span::before { margin-right: .8em; }
+.card-table main .tt-history {
+    border-radius: 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: .2rem .75rem;
+    min-height: 34px;
+    background: #00272166;
+    border: 1px solid var(--line);
+    font: 650 .82rem/1.2 var(--font-body);
+    color: var(--gold);
+}
+.card-table main .tt-history:hover { background: var(--gold); color: var(--ink); }
+.tt-breakdown {
+    margin: 1rem auto;
+    display: grid;
+    gap: .6rem;
+    color: #dbeddb;
+    font-size: .94rem;
+    text-wrap: pretty;
+}
+.tt-breakdown b { color: var(--gold); }
+.tt-report .tt-history { margin-top: .8rem; min-height: 44px; border-radius: 13px; font-size: .94rem; }
+.tt-recap {
+    width: min(550px,100%);
+    margin: auto;
+    text-align: center;
+    padding-top: clamp(.75rem, 3dvh, 2rem);
+}
+.card-table main .tt-recap h2 { font: bold clamp(1.4rem, 4.2vw, 2.2rem)/1.16 var(--serif); color: var(--gold); }
+.tt-line {
+    --cw: clamp(44px, 16vw, 88px);
+    margin: clamp(1rem, 3dvh, 2rem) auto .5rem;
+    display: flex;
+    justify-content: center;
+    gap: clamp(.8rem, 3vw, 2rem);
+}
+.tt-line > div { display: grid; text-align: center; justify-items: center; gap: .6rem; }
+.tt-line .tt-won { color: var(--gold); }
+.tt-line small { font-weight: 650; }
+.tt-recap .tt-actions { margin-top: 1.25rem; }
+.card-table #board .tt-recap .play-note { min-height: 2.8em; margin: .75rem auto; color: var(--cream); }
+@media (max-width: 520px) {
+    .tt-round:has(.tt-history) { gap: .25em .55em; }
+    .tt-round:has(.tt-history) span + span::before { margin-right: .55em; width: 3px; height: 3px; }
+    .card-table main .tt-round .tt-history { font-size: .76rem; padding-inline: .54em; min-height: 30px; }
+    .tt-line { gap: .65rem; font-size: .86rem; }
+    .tt-recap .tt-actions { gap: .28rem; }
+}
+@media (max-width:370px) {
+    .tt-round:has(.tt-history) { font-size: .72rem; gap: .22em .45em; }
+    .tt-round:has(.tt-history) span + span::before { display: none; }
+    .tt-round:has(.tt-history) span + span { border-left: 1px solid var(--line); padding-left: .45em; }
+    .card-table #board .tt-recap .tt-actions .action { padding-inline: .48rem; }
+}
+@media (max-height:650px) {
+    .tt-tray { --cw: 37px; font-size: .9rem; gap: .33rem; }
+    .tt-bags { height: 3px; margin-top: 3px; }
+    .tt-recap { grid-column: 1/-1; padding-block: .35rem; }
+    .tt-line { --cw: clamp(44px, 11dvh, 66px); margin: .75rem auto .35rem; }
+    .tt-line > div { gap: .35rem; }
+    .tt-recap .tt-actions { margin-top: .4rem; }
+}
+@media (max-height: 480px) and (min-width: 620px) {
+    .tt-review .tt-recap { width: 100%; display: grid; grid-template-columns: 1fr 1fr; align-items: center; }
+    .tt-review .tt-line { grid-column: 1; grid-row: 1 / span 3; margin: auto; }
+    .tt-review .tt-line > div { font-size: .84rem; }
+    .tt-review .tt-line { gap: .75rem; }
+    .tt-review .tt-actions { margin-top: 0; }
+    .card-table #board .tt-review .tt-actions .action { padding-inline: .4rem; }
+}
+
+/* Keep a complete score sheet and its next action in view on short screens. */
+@media (max-height:590px) {
+    .card-table main .tt-report { margin-block:0; padding-block:.25rem; }
+    .card-table main .tt-report h2 { font-size:1.2rem; }
+    .tt-report table { margin:.25rem auto; }
+    .tt-report th,.tt-report td { padding:.25rem .12rem; }
+    .tt-report .action,.tt-report .tt-history { margin-top:.25rem; }
+}
+@media (max-height:480px) and (min-width:680px) {
+    .card-table main .tt-score .tt-report {
+        display:grid; grid-template-columns:1fr 1fr; align-content:center;
+        align-items:center; column-gap:.9rem; width:100%; max-width:none;
+    }
+    .tt-score .tt-report table { grid-area:1 / 1 / 5 / 2; font-size:.84rem; }
+    .tt-score .tt-report :is(h2,.tt-breakdown,.tt-actions,.play-note) { grid-column:2; }
+}
+
+/* Live Euchre contract. The caller and dealer may occupy the same seat. */
+.tt-contract {
+    display:flex; justify-content:center; align-items:center; gap:clamp(8px,2.3vw,24px);
+    margin:10px auto 12px; width:100%; line-height:1.1; text-align:left;
+}
+.tt-trump {
+    background:#fff8e3; border:1px solid #fffdf3; border-radius:12px; color:#142439;
+    display:flex; align-items:center; gap:.5rem; padding:.38rem .9rem .38rem .55rem;
+    box-shadow:0 2px 0 #c5aa76,0 4px 9px #00241c59;
+}
+.tt-suit { width:1.15em; height:1.15em; flex:none; fill:currentColor; }
+.tt-suit[data-suit], .tt-token[data-suit] { color:#101c29; }
+:is(.tt-suit,.tt-token):is([data-suit="1"],[data-suit="2"]) { color:#b51d34; }
+[data-ink=four] :is(.tt-suit,.tt-token)[data-suit="0"] { color:#086646; }
+[data-ink=four] :is(.tt-suit,.tt-token)[data-suit="1"] { color:#164fbb; }
+.tt-trump .tt-suit { width:2rem; height:2rem; }
+.tt-trump small { display:block; font:800 .67rem/1.2 var(--font-body); text-transform:uppercase; letter-spacing:.1em; color:#426150; }
+.tt-trump strong { font:700 1.4rem/1.05 var(--serif); }
+.tt-down { background:#dfdfd4; }
+.tt-caller b, .tt-caller small { display:block; }
+.tt-caller b { font:700 1.25rem/1.18 var(--serif); color:var(--cream); }
+.tt-caller small { font:.87rem/1.35 var(--font-body); color:var(--mint); }
+.tt-bowers { display:flex; gap:4px; }
+.tt-token {
+    display:inline-flex; justify-content:center; align-items:center; gap:1px; background:#fff7df;
+    font:bold 1rem/1 var(--serif); border-radius:5px; padding:.36rem .28rem; box-shadow:0 2px 0 #c5aa76;
+}
+.tt-token .tt-suit { width:.9em; height:.9em; }
+.tt-flags { position:absolute; display:flex; gap:3px; pointer-events:none; }
+.tt-flags em {
+    white-space:nowrap; border-radius:6px; padding:4px 7px;
+    font:800 .74rem/1 var(--font-body); display:inline-flex; align-items:center;
+    gap:3px; box-shadow:0 2px 3px #001e1759; color:#152e22;
+}
+.tt-dealer { background:#ffd47d; }
+.tt-maker { background:#fff9e7; }
+.tt-flags .tt-suit { width:1.25em; height:1.25em; }
+.tt-called { background:#164b3b; border-color:#fff3bd; }
+:is(.tt-p1,.tt-p3) .tt-flags { bottom:calc(100% + 5px); left:50%; transform:translateX(-50%); align-items:center; flex-direction:column; }
+:is(.tt-p0,.tt-p2) .tt-flags { left:calc(100% + 6px); align-items:flex-start; top:50%; transform:translateY(-50%); flex-direction:column; }
+.card-table #board .tt-actions .tt-suit-choice { padding-inline:.75rem; background:#fff7e1; color:#132633; }
+.tt-report .tt-contract { justify-content:center; }
+@media (max-width:580px), (max-height:550px) {
+    .tt-contract { margin-block:6px 9px; gap:9px; }
+    .tt-trump { gap:5px; padding:.25rem .45rem; border-radius:9px; }
+    .tt-trump .tt-suit { width:26px; height:26px; }
+    .tt-trump small { font-size:.6rem; }
+    .tt-trump strong,.tt-caller b { font-size:1.08rem; }
+    .tt-caller small { font-size:.78rem; }
+    .tt-token { font-size:.87rem; padding:.32rem .21rem; }
+    .tt-flags em { font-size:.69rem; padding:3px 5px; }
+    .tt-contract:has(.tt-history) .tt-bowers { display:none; }
+    .card-table #board .tt-actions .tt-suit-choice { padding-inline:.48rem; font-size:.84rem; gap:.22rem; }
+}
+@media (max-width:360px) {
+    .tt-contract { gap:7px; }
+    .tt-contract:has(.tt-history) .tt-history { padding-inline:6px; font-size:.75rem; }
+    .tt-trump strong,.tt-caller b { font-size:.95rem; }
+    .tt-trump .tt-suit { width:23px; height:23px; }
+    .card-table #board .tt-actions .tt-suit-choice { padding-inline:5px; font-size:.79rem; }
+}
+@media (max-height:710px) {
+    [data-game=euchre] .tt-field { height:calc(2.85 * var(--tile) + 61px); }
+    [data-game=euchre] .tt-seat:is(.tt-p0,.tt-p2){display:flex;gap:5px;align-items:center;}
+    [data-game=euchre] .tt-seat:is(.tt-p0,.tt-p2) span {margin-top:0}
+    [data-game=euchre] .tt-call .tt-field { height:145px; }
+}
+@media (max-height:480px) and (min-width:680px) {
+    .tt-score .tt-report .tt-contract { grid-column:2; margin-block:2px; }
+    .tt-contract { margin-block:3px; }
+}
+
+.card-table main button.tt-scores {
+    width:100%; border-block:1px solid var(--line); padding:.44rem .25rem;
+    font: bold clamp(.95rem,2.3vw,1.25rem)/1.2 var(--serif);
+    background:linear-gradient(90deg,transparent,#002b2480 15%,#002b2480 85%,transparent);
+}
+.card-table main button.tt-scores:hover { background:#05282080; }
+.tt-scores .tt-score-icon { display:grid; flex:0 0 24px; color:var(--gold); place-items:center; }
+.tt-score-icon svg { width:19px; height:19px; fill:none; stroke:currentColor; stroke-width:1.65; stroke-linejoin:round; }
+.tt-scores small.tt-nil { color:#ffe19a; margin-top:.25rem; font-weight:700; }
+.tt-round .tt-token { padding:.18rem .26rem; font-size:.91rem; vertical-align:middle; }
+.tt-log { width:100%; text-align:center; border-collapse:collapse; font-variant-numeric:tabular-nums; }
+.tt-log :is(td,th) { border-block:1px solid #16452f42; font-size:.9rem; padding:.4rem .15rem; text-align:center; }
+.tt-log small { display:block; color:#355b48; }
+.tt-log details { text-align:left; }
+.tt-log summary { cursor:pointer; padding:.3rem; color:#11472d; font-weight:650; }
+.tt-totals { background:#e1f1db; padding:.7rem .9rem; border-radius:14px; margin:1rem 0; }
+.tt-player-row { display:grid; grid-template-columns:1fr 1fr 1fr; gap:.45rem; border-bottom:1px solid #124b302a; padding:.3rem; }
+.tt-player-row + p { padding-top:.75rem; }
+#sheet .tt-caller :is(b,small) {color:#143a2d}
+#sheet .tt-trump,#sheet .tt-token {border-color:#c6af78;box-shadow:0 0 0 1px #c6af78}
+@media (max-height:740px),(max-width:520px) {
+    .card-table main button.tt-scores { font-size:.96rem; padding:.26rem 0; }
+    .tt-scores .tt-score-icon { flex-basis:19px; }
+}
+@media (max-width:375px) {
+    .card-table main button.tt-scores { font-size:.82rem;gap:.2rem; }
+    .tt-round {gap:.24em .58em;}
+    .tt-round:has(.tt-history) { gap:.24em .5em; }
+    .tt-round:has(.tt-history) span+span::before { margin-right:.5em; }
+    .tt-log :is(td,th) {font-size:.78rem}
+}
+@media (min-width:620px) and (max-height:540px){
+    .card-table main button.tt-scores {font-size:.87rem;padding:.18rem .1rem;}
+}
+
+/* Leave the lower edge of the hand clear during two-round bidding and trick review. */
+@media (min-height:551px) and (max-height:835px) {
+    [data-game=euchre] .tt-call .tt-field { height:clamp(118px, 24dvh, 194px); }
+    [data-game=euchre] .tt-call .tt-controls .play-note { margin-block:.25rem; }
+    [data-game=euchre] .tt-trick .tt-controls .play-note { margin-block:.2rem; }
+    [data-game=euchre] .tt-trick .tt-contract {margin-block:4px 6px;}
+}
+@media (min-width:620px) and (max-height:550px) {
+    .tt-review .tt-contract, .tt-score .tt-scores, .tt-done .tt-scores { grid-column:1/-1; }
+}
+
+@media (max-height:610px) and (max-width:500px) {
+    .tt-scores small.tt-nil {display:none;} /* Each seat still displays Nil status. */
+    #board :is(.tt-play,.tt-trick) .tt-controls .play-note {margin-block:3px;}
+    .tt-cards .hand {margin-top:.38rem;}
+    :is([data-game=spades],[data-game=hearts]) .tt-trick .tt-field {--tile:36px;}
+    :is([data-game=spades],[data-game=hearts]) .tt-trick .tt-cards .hand {--cw:37px;}
+}
+
+@media (max-width:500px) and (max-height:720px) {
+    .tt-trick .tt-controls:has([data-cmd=collect]) {
+        display:flex; align-items:center; justify-content:center; gap:6px; padding:0;
+    }
+    #board .tt-trick .tt-controls:has([data-cmd=collect]) .play-note {
+        margin:0; font-size:.85rem; line-height:1.2;
+    }
+    #board .tt-trick .tt-controls [data-cmd=collect] {
+        min-height:40px; padding-inline:.66rem; flex:none; font-size:.87rem;
+    }
+}

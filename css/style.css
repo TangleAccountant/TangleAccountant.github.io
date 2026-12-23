@@ -373,6 +373,72 @@ nav a::after {
     html {scroll-behavior:auto}
 }
 
+/* Hidden Euchre on Home */
+#hidden-euchre {
+    --lime: #d2f593;
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    display:grid;
+    grid-template-columns: 56% 44%;
+    align-items:center;
+    margin-top:clamp(1.4rem,2.6vw,2.3rem);
+    position:relative;
+    overflow:hidden;
+    background:radial-gradient(ellipse 47% 135% at 76% 47%,#287459,transparent 100%),linear-gradient(105deg,#0e362b,#0b4939);
+    border:1px solid #103a2a;
+    border-radius:24px;
+    box-shadow:0 4px 10px #163c2610;
+}
+#hidden-euchre::before {
+    content:"";
+    position:absolute;
+    inset:0;
+    background:repeating-conic-gradient(from 8deg at 76% 52%,transparent 0 8deg,#cee5850b 8deg 16deg);
+    mask-image:linear-gradient(95deg, transparent 36%,#000 70%);
+}
+#hidden-euchre::after {
+    content:"";
+    position:absolute;
+    inset:9px;
+    border-radius:16px;
+    border:1px solid #d6e88a5c;
+    pointer-events:none;
+}
+#hidden-euchre .hand-copy { position:relative; padding:clamp(2rem,3vw,2.9rem) 0 clamp(2rem,3vw,2.9rem) clamp(2rem,4vw,3.75rem); }
+#hidden-euchre .hand-copy .home-label { display:flex; align-items:center; gap:.65rem; color:#e6f7a3; }
+#hidden-euchre .hand-copy .home-label::before { content:""; width:1rem; height:1rem; background:currentColor; clip-path:polygon(50% 0,63% 37%,100% 50%,63% 63%,50% 100%,37% 63%,0 50%,37% 37%); }
+#hidden-euchre .hand-copy h2 { font-size:clamp(2.9rem,4.7vw,4rem); line-height:1.04; letter-spacing:-.045em; margin:.65rem 0 .8rem; color:#fffdec; }
+#hidden-euchre .hand-copy p:not(.home-label) { color:#e4f3e6; font-size:1.045rem; max-width:49ch; margin-bottom:1.4rem; line-height:1.55; }
+#hidden-euchre .hand-art { position:relative; display:grid; align-self:stretch; place-items:center; }
+#hidden-euchre .hand-art img { position:absolute; width:99%; height:98%; object-fit:contain; transition:transform .35s var(--ease-out); }
+#hidden-euchre .hand-art:hover img { transform:rotate(3deg) scale(1.04); }
+#hidden-euchre .hand-art:focus-visible { outline:2px solid var(--lime); outline-offset:-1rem; border-radius:2rem; }
+#hidden-euchre .hand-copy .button-link:not(.button-link-secondary):any-link { background:var(--lime); color:#122e23; }
+#hidden-euchre .hand-copy .button-link:not(.button-link-secondary):hover { background:#e5ffad; }
+#hidden-euchre .hand-copy a:focus-visible { outline:3px solid white; outline-offset:4px; }
+#hidden-euchre .hand-copy .button-link { gap:.65rem; }
+#hidden-euchre .hand-copy .home-links a:not(.button-link) { display:inline-flex; align-items:center; gap:.4rem; min-height:44px; color:#f0f8dd; }
+#hidden-euchre .hand-copy .home-links a:not(.button-link):hover { text-decoration-color:currentColor; }
+@media (max-width: 960px) {
+    #hidden-euchre { grid-template-columns:60% 40%; }
+}
+@media (max-width: 760px) {
+    #hidden-euchre { grid-template-columns:1fr; text-align:center; }
+    #hidden-euchre .hand-copy { padding:0 1.6rem 1.8rem; }
+    #hidden-euchre .hand-copy .home-label, #hidden-euchre .hand-copy .home-links { justify-content:center; }
+    #hidden-euchre .hand-copy p:not(.home-label) { font-size:.97rem; margin:0 auto 1rem; }
+    #hidden-euchre .hand-copy h2 { font-size:clamp(2.15rem,10.5vw,3rem); }
+    #hidden-euchre .hand-art { height:clamp(155px,45vw,210px); grid-row:1; margin:1rem 0 .35rem; }
+    #hidden-euchre::before { background:repeating-conic-gradient(from 8deg at 50% 24%,transparent 0 8deg,#cee5850b 8deg 16deg); mask-image:linear-gradient(#000,transparent 75%); }
+}
+@media (max-width: 500px) {
+    #hidden-euchre .hand-copy .home-links { flex-direction:column; }
+    #hidden-euchre .hand-copy .button-link { width:100%; max-width:285px; min-height:48px; font-size:.96rem; }
+    #hidden-euchre .hand-copy { padding-bottom:1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+    #hidden-euchre .hand-art img, #hidden-euchre .button-link { transition:none; transform:none; }
+}
+
 /* ===== CARDS ===== */
 
 .card {
@@ -1770,6 +1836,18 @@ a.app-card-badge--live:hover {
     nav:has(a[href="/capital-cascade/"]) {gap:0}
 }
 
+
+/* Make room for the Games link in the existing site navigation. */
+@media (min-width: 769px) and (max-width: 1020px) {
+    header nav:has(> a[href="/games/"]) { gap: 0; }
+    header nav:has(> a[href="/games/"]) > a {
+        padding-inline: clamp(.18rem, 2.5vw - 1.05rem, .45rem);
+        font-size: clamp(.78rem, 1.43vw, .875rem);
+    }
+}
+@media (min-width: 769px) and (max-width: 850px) {
+    header:has(nav > a[href="/games/"]) .site-logo { font-size: 1.08rem; }
+}
 
 /* Archive landing page and direct links to the collection */
 .joke-archive .jokes-hero {background:linear-gradient(110deg,#edf7f0,#d8f3dc);text-align:left;padding:calc(var(--nav-height) + 2.2rem) 5% 2.2rem}

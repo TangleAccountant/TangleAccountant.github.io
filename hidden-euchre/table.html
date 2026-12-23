@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#063a31">
+<title>Hidden Euchre</title>
+<meta name="description" content="Play Hidden Euchre against the Jester. Call trump and win tricks from solitaire-style columns. Each play uncovers the next card for both players.">
+<link rel="icon" href="hidden-card.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="embedded.css">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+<defs>
+<symbol id="s0" viewBox="0 0 32 32"><path d="M16 30C14 26 1 18 1 10.7 1 1.8 11.5-.5 16 7.4 20.5-.5 31 1.8 31 10.7 31 18 18 26 16 30Z"/></symbol>
+<symbol id="s1" viewBox="0 0 32 32"><path d="M16 0 28 16 16 32 4 16Z"/></symbol>
+<symbol id="s2" viewBox="0 0 32 32"><path d="M14.5 21.7C9.7 30.6-.4 26 1 18.1 1.7 13.8 6.6 11.4 11.3 13.1 3.5 6.1 11.4.5 16 .5s12.5 5.6 4.7 12.6C25.4 11.4 30.3 13.8 31 18.1 32.4 26 22.3 30.6 17.5 21.7C17.7 25.9 19.3 29 22.1 31H9.9c2.8-2 4.4-5.1 4.6-9.3Z"/></symbol>
+<symbol id="s3" viewBox="0 0 32 32"><path d="M16 .3C14 4.2 1 12.8 1 19.6 1 27.3 10.2 29.6 14.6 22.1 14.3 26.5 12.3 29.6 9.7 31H22.3C19.7 29.6 17.7 26.5 17.4 22.1 21.8 29.6 31 27.3 31 19.6 31 12.8 18 4.2 16 .3Z"/></symbol>
+<symbol id="soundIcon" viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9ZM16 8c2.2 2 2.2 6 0 8m3-11c4 4.1 4 9.9 0 14"/></symbol>
+<symbol id="muteIcon" viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9Zm13 .5 5 5m0-5-5 5"/></symbol>
+<symbol id="helpIcon" viewBox="0 0 24 24"><path d="M7.8 8.5a4.2 4.2 0 1 1 7 3.1c-2.2 1.8-2.8 1.3-2.8 3.5" stroke-width="2.4"/><circle cx="12" cy="19.3" r="1.4" fill="currentColor" stroke="none"/></symbol>
+<symbol id="closeIcon" viewBox="0 0 24 24"><path d="M6 6 18 18M18 6 6 18"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10" stroke-width="3.5"/></symbol>
+<symbol id="corner" viewBox="0 0 48 48"><path d="M1 47V20Q1 1 20 1H47M1 30Q2 15 15 15Q15 2 30 1M5 5q9 0 5 5Q5 14 5 5Z" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="m17 17 7 3.5-3.5 3.5z" fill="currentColor"/></symbol>
+</defs>
+</svg>
+<div class="rail" aria-hidden="true"><svg><use href="#corner"/></svg><svg><use href="#corner"/></svg><svg><use href="#corner"/></svg><svg><use href="#corner"/></svg></div>
+<main>
+  <header>
+    <button class="round" id="sound" aria-label="Mute sound" title="Sound"></button>
+    <h1><img src="hidden-card.svg" alt="">Hidden Euchre</h1>
+    <button class="round" id="help" aria-label="How to play" title="How to play"><svg class="icon"><use href="#helpIcon"/></svg></button>
+  </header>
+
+  <section id="score" aria-label="Match points"></section>
+  <div id="board" aria-label="Your three columns on the left and the Jester's on the right"></div>
+  <section id="panel" aria-live="polite" aria-atomic="true"></section>
+  <footer>
+    <button id="options" aria-label="Match settings"></button><i></i>
+    <button id="history">Hand log</button>
+    <i></i><a href="/games/" target="_top">Games</a>
+  </footer>
+</main>
+<dialog id="sheet" aria-labelledby="sheetTitle">
+  <div class="paper">
+    <button id="close" class="round" aria-label="Close"><svg class="icon"><use href="#closeIcon"/></svg></button>
+    <div id="contents"></div>
+  </div>
+</dialog>
+<script type="module" src="game.js"></script>
+</body></html>

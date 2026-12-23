@@ -1,0 +1,15 @@
+/* Extra-short table viewports below the site navigation. */
+@media (max-width: 559px) and (max-height: 560px) {
+    :root { --height: 14dvh; --step: 4.8dvh; }
+    main { gap: 4px; }
+    #score { padding-block: 4px; }
+    #board { margin-block: 1px; }
+    #bidmsg { line-height: 1.2; }
+    .pick button { height: 46px; }
+    footer :is(button, a) { min-height: 38px; }
+}
+@media (min-width: 560px) and (max-height: 310px) {
+    /* Use the open space below the cards for the solitaire explanation. */
+    main { position: relative; }
+    .twist { position: absolute; inset: auto 52% 8px 10px; }
+}

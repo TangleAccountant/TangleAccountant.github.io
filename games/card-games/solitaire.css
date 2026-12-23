@@ -1,0 +1,353 @@
+/* The top row and columns share a grid, so a tap never depends on dragging
+   across the gaps. Reserve a full rank and suit above every overlapping card. */
+#board .sol {
+    --space: clamp(3px, 1.1vw, 14px);
+    --peek: clamp(23px, min(4dvh, 5.5vw), 35px);
+    --buried: clamp(10px, min(1.9dvh, 3.8vw), 20px);
+    --size: clamp(68px, 11.5dvh, 110px);
+    width: min(100%, calc(var(--size) * var(--cols)));
+    margin: 0 auto;
+}
+#board .sol-spider { --space: clamp(2px, .82vw, 11px); }
+.sol-meter {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: .25rem 0 .55rem;
+    padding-bottom: .46rem;
+    background: linear-gradient(90deg, var(--gold) var(--progress), #fce6a633 var(--progress)) bottom / 100% 3px no-repeat;
+    color: var(--gold);
+    font-size: clamp(.75rem, 2.1vw, .91rem);
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+}
+.sol-meter span:nth-child(2) { color: var(--cream); }
+.sol-tray, .sol-grid {
+    display: grid;
+    grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+    align-items: start;
+    gap: var(--space);
+}
+.sol-tray {
+    padding-bottom: clamp(9px, 1.8dvh, 20px);
+    border-bottom: 1px solid var(--line);
+}
+#board .sol .pcard, #board .sol .sol-blank {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    height: auto;
+    aspect-ratio: 5/7;
+    border-radius: clamp(4px, .93vw, 10px);
+}
+#board .sol .sol-blank, .sol-count {
+    display: grid;
+    place-items: center;
+    color: #eaf6da94;
+    font: 600 clamp(1rem, 3vw, 2rem)/1 var(--serif);
+}
+#board .sol .sol-blank {
+    background: #00201d32;
+    border: 1.5px dashed #ebefd66e;
+}
+#board .sol .sol-turn { font: 600 clamp(1.25rem, 5.4vw, 2.6rem)/1 var(--font-body); color: var(--cream); }
+.sol-suit { font-size: clamp(1.35rem, 4vw, 2.45rem); }
+#board .sol .sol-run {
+    border-style: solid;
+    border-color: #d7ecdd42;
+    font: 500 clamp(.71rem, 2.5vw, 1rem)/1 var(--font-body);
+    color: #d7ecdd8f;
+}
+.sol-count { height: 100%; font: bold clamp(1rem, 3vw, 1.7rem)/1 var(--serif); color: var(--cream); }
+.sol-fan, .sol-deal {
+    display: grid;
+    grid-column: span 2;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space);
+}
+.sol-leaf {
+    grid-area: 1/1;
+    transform: translateX(calc(50% * var(--i)));
+}
+.sol-stock-right .sol-fan > .sol-blank { grid-column: 2; }
+#board .sol .sol-buried { filter: brightness(.87); }
+.sol .sol-buried .corner:not(.bottom) { width: 43%; flex-direction: column; height: 60%; left: 2%; }
+.sol .sol-buried .pip, .sol .sol-buried .bottom { display: none; }
+.sol-lane {
+    min-width: 0;
+    /* Compress tall columns before they push the exposed end off screen.
+       Leave a readable rank and suit even when the page needs to scroll. */
+    --room: max(200px, 100dvh - 490px);
+    --step: min(var(--peek), max(22px, (var(--room) - var(--backs) * var(--buried)) / var(--steps)));
+}
+.sol-number {
+    display: block;
+    text-align: center;
+    line-height: clamp(24px, 3.7dvh, 34px);
+    font-size: .76rem;
+    color: #deeee4b3;
+    font-variant-numeric: tabular-nums;
+}
+.sol-cover, .sol-over { isolation: isolate; }
+.sol-cover { height: var(--buried); }
+.sol-over { height: var(--step); }
+.sol .pcard .corner {
+    flex-direction: row;
+    justify-content: space-between;
+    left: 7%;
+    right: 7%;
+    height: 26%;
+    font-size: min(39cqw, 29px);
+    letter-spacing: -.075em;
+}
+.sol .pcard .corner.bottom { font-size: min(29cqw, 22px); height: 22%; }
+.sol .pcard .corner .mark { width: .82em; height: .82em; margin: 0; }
+.sol .pcard > .pip { width: 61%; height: 44%; top: 5%; }
+.sol .pcard > .court { width: 72%; }
+.sol .sol-over .corner {
+    top: 0;
+    height: calc(var(--step) - 1px);
+    font-size: min(39cqw, var(--step) * .8);
+}
+.sol .sol-over :is(.bottom, .pip) { display: none; }
+#board .sol .pcard.selected {
+    border-color: #ffa219;
+    background: linear-gradient(135deg, #fff3bd, #ffda81);
+    box-shadow: inset 0 0 0 1px #f5a531, 0 0 0 1px #ffd680;
+}
+#board .sol :is(.sol-target, .sol-hint) {
+    outline: 2px solid #8bffcd;
+    outline-offset: 1px;
+    box-shadow: 0 0 13px #59fdb68c;
+}
+#board .sol .sol-hint {
+    outline-color: var(--gold);
+    box-shadow: 0 0 13px #ffcf65ad, inset 0 0 0 2px #f7ac36;
+}
+#board .sol .pcard.sol-hint:not(.back) { background: #ffe59f; }
+#board .sol .pcard.sol-target { background: linear-gradient(135deg, #f8fffc, #a8f5ce); }
+#board .sol .sol-blank.sol-target { background: #206752; border-color: var(--mint); }
+/* A continuous green edge connects a suited Spider run. A mixed-suit
+   destination has a dashed border as well as a different background. */
+#board .sol .pcard.sol-covered { background: #e3e6df; }
+.sol-linked::before {
+    content: "";
+    position: absolute;
+    inset: 2px auto 2px 0;
+    width: clamp(2px, .38vw, 4px);
+    border-radius: 5px;
+    background: #077959;
+    pointer-events: none;
+}
+#board .sol .sol-linked .corner:not(.bottom) { left: 9%; }
+#board .sol .pcard.sol-mixed {
+    background: #d6ebff;
+    outline: 2px dashed #9bd4ff;
+    box-shadow: inset 0 0 0 2px #3265a1;
+}
+#board .sol .pcard.sol-suited { box-shadow: inset 0 0 0 2px #087650; }
+#board .sol .pcard.sol-found:not(.selected,.sol-target,.sol-hint) {
+    background: #f0e3ff;
+    box-shadow: inset 0 0 0 2px #6934b0, 0 0 0 1px #e9cfff;
+}
+.sol .sol-found .corner:not(.bottom) b { text-decoration: underline 2px #783ab5; }
+@media (prefers-reduced-motion: no-preference) {
+    .sol-landed { animation: sol-place .27s ease-out; }
+    @keyframes sol-place {
+        0% { transform: translateY(-6px) scale(1.045); filter: brightness(1.12); }
+        65% { transform: translateY(1px) scale(.99); }
+        100% { transform: none; }
+    }
+}
+#board .sol button:focus-visible {
+    outline: 3px solid #1a83e6;
+    outline-offset: -3px;
+    z-index: auto;
+}
+.sol-tip { text-align: center; margin: .8rem auto 0; }
+.sol-tools { display: flex; justify-content: center; flex-wrap: wrap; gap: .35rem; }
+.sol-limit, .sol-find-count {
+    font-size: clamp(.79rem, 2.5vw, .93rem);
+    font-variant-numeric: tabular-nums;
+    color: var(--cream);
+}
+.sol-limit strong { color: var(--gold); }
+.sol-ranks {
+    display: grid;
+    grid-template-columns: repeat(13, minmax(0, 1fr));
+    gap: .25rem;
+    margin-block: .6rem .3rem;
+}
+#board .sol-ranks button {
+    min-height: 42px;
+    color: var(--cream);
+    background: #00271d73;
+    font: bold 1rem/1 var(--serif);
+    border: 1px solid var(--line);
+    border-radius: .45rem;
+}
+#board .sol-ranks button[aria-pressed=true] {
+    color: #412063;
+    background: #efdbff;
+    border-color: #efdbff;
+    text-decoration: underline;
+}
+#board .sol-tip .action {
+    min-height: 42px;
+    margin-top: .1rem;
+    font-size: .91rem;
+    padding: .5rem 1rem;
+}
+#board .sol .play-note { color: #d9eadd; font-size: clamp(.84rem, 2.4vw, .97rem); }
+/* FreeCell has a permanent run limit and rank control. Keep them together
+   below the cards, with the explanation beside the controls on wider screens. */
+@media (min-height: 481px), (max-width: 639px) {
+    .sol-freecell .sol-tip {
+        position: relative;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: .15rem .55rem;
+        align-items: center;
+        margin-top: .55rem;
+        text-align: left;
+    }
+    .sol-freecell .sol-tools { grid-column: 2; grid-row: 1 / 3; justify-content: end; }
+    .sol-freecell .sol-picker { grid-column: 1 / -1; text-align: center; }
+    #board .sol-freecell .play-note {
+        grid-column: 1;
+        margin: 0;
+        text-align: left;
+        text-wrap: pretty;
+        font-size: .86rem;
+        line-height: 1.25;
+    }
+    #board .sol-freecell .sol-tools .action { margin-top: 0; padding-inline: .75rem; }
+}
+@media (max-width: 600px) {
+    .sol-freecell .sol-tip { margin-top: .45rem; }
+    .sol-freecell .sol-tools { grid-row: 1; max-width: 63vw; }
+    #board .sol-freecell .sol-tools .action { padding-inline: .5rem; font-size: .8rem; }
+    #board .sol-freecell .play-note { grid-column: 1 / -1; font-size: .8rem; }
+}
+/* On a wide table, opening the finder leaves every column and control in
+   place. The panel uses only the felt to the right of the cards. */
+@media (min-width: 1024px) and (min-aspect-ratio: 4/3) and (min-height: 481px) {
+    .sol-freecell .sol-picker {
+        position: absolute;
+        left: calc(100% + 12px);
+        bottom: 0;
+        width: min(168px, calc((100vw - 100%) / 2 - 46px));
+        padding: .5rem;
+        border-radius: 14px;
+        border: 1px solid var(--line);
+        background: #002e2596;
+    }
+    .sol-freecell .sol-ranks {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        margin: 0 0 .4rem;
+        gap: .2rem;
+    }
+    .sol-freecell .sol-ranks > :first-child { grid-column: 1 / -1; }
+    .sol-freecell .sol-find-count { font-size: .8rem; }
+}
+@media (hover: hover) {
+    #board .sol-ranks button:hover { border-color: var(--gold); }
+    #board .sol button:is(.pcard, .sol-blank):hover {
+        box-shadow: inset 0 0 0 2px var(--gold), 0 0 8px #ffdc878f;
+    }
+}
+@media (max-width: 600px) {
+    .sol-ranks { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+    #board .sol-tools .action { padding-inline: .65rem; font-size: .84rem; }
+    .sol-lane { --room: max(200px, 100dvh - 425px); }
+    #board .sol :is(.sol-target, .sol-hint) { outline-offset: -2px; }
+    .sol .pcard .corner:not(.bottom) { left: 4%; right: 4%; }
+    .sol .pcard .corner.bottom { display: none; }
+    .sol .pcard > .pip { top: 27%; width: 74%; height: 56%; }
+    .sol .pcard .corner:not(.bottom) .mark { width: .88em; height: .88em; }
+}
+@media (max-width: 430px) {
+    #board .sol-spider .pcard, #board .sol-spider .sol-blank { aspect-ratio: 2/3; }
+    .sol-spider .pcard .corner:not(.bottom) { font-size: 44cqw; }
+    .sol-spider .pcard .corner b { letter-spacing: -.095em; }
+}
+@media (max-height: 680px) {
+    #board .sol { --peek: 22px; --buried: 10px; }
+    .sol-meter { margin: 0 0 .42rem; }
+    .sol-number { line-height: 22px; }
+}
+@media (max-width: 600px) and (min-height: 681px) {
+    #board .sol {
+        --peek: clamp(26px, 4dvh, 36px);
+        --buried: clamp(16px, 2.65dvh, 24px);
+    }
+    .sol-meter { margin-block: .45rem .7rem; }
+    .sol-tray { padding-bottom: 2.2dvh; }
+    .sol-number { line-height: 4.5dvh; }
+}
+/* On a short landscape screen, keep both sets of piles in reach side by side. */
+@media (min-width: 640px) and (max-height: 480px) {
+    #board .sol {
+        --space: 4px;
+        --peek: clamp(18px, 5dvh, 22px);
+        --buried: 9px;
+        --side: clamp(190px, 54dvh, 238px);
+        --size: clamp(46px, 14dvh, 65px);
+        width: min(100%, calc(var(--side) + 24px + var(--size) * var(--cols)));
+        display: grid;
+        grid-template-columns: var(--side) minmax(0, 1fr);
+        column-gap: 24px;
+        align-items: start;
+        grid-template-rows: auto auto 1fr;
+    }
+    #board .sol-spider { --side: clamp(205px, 62dvh, 270px); }
+    .sol-meter { font-size: .7rem; margin-bottom: .32rem; padding-bottom: .3rem; }
+    .sol-grid {
+        grid-column: 2;
+        grid-row: 1/4;
+    }
+    .sol-tray {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        padding: 0;
+        border: 0;
+    }
+    .sol-spider .sol-tray { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .sol-klondike:not(.sol-stock-right) .sol-tray > :nth-child(3) { grid-column: 1; }
+    #board .sol-stock-right { grid-template-columns: minmax(0, 1fr) var(--side); }
+    .sol-stock-right .sol-grid { grid-column: 1; }
+    .sol-stock-right .sol-tray > .sol-fan { grid-column: 2 / span 2; }
+    .sol-ranks { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .sol-limit { font-size: .72rem; }
+    .sol-number { line-height: 19px; }
+    .sol-tip { margin: .3rem 0 0; }
+    #board .sol .play-note { font-size: .76rem; margin: 0; }
+    #board .sol-tip .action { font-size: .8rem; padding: .3rem .65rem; min-height: 34px; margin-top: .28rem; }
+}
+
+/* In landscape the columns leave room for a single row of rank keys. */
+@media (min-width:640px) and (max-height:480px) {
+    #board .sol-freecell {--side:clamp(222px,31vw,265px);grid-template-rows:auto auto 1fr auto;row-gap:3px;}
+    .sol-freecell .sol-tray {width:min(100%,54dvh);justify-self:center;}
+    .sol-freecell .sol-tip, .sol-freecell .sol-picker {display:contents;}
+    .sol-freecell .sol-limit, .sol-freecell .sol-find-count {
+        grid-column:1; grid-row:3; align-self:center; text-align:center; font-size:.75rem;
+    }
+    .sol-freecell .sol-tools {grid-column:1; grid-row:4; align-self:center; gap:4px;}
+    #board .sol-freecell .sol-tools .action {margin-top:0; padding-inline:6px; font-size:.78rem;}
+    .sol-freecell .sol-ranks, #board .sol-freecell .play-note {grid-column:2; grid-row:4; align-self:center;}
+    .sol-freecell .sol-ranks {margin:0; gap:2px; grid-template-columns:repeat(13,minmax(0,1fr));}
+    #board .sol-picker .sol-ranks button {min-height:36px; font-size:.88rem;}
+    #board .sol-freecell .sol-tip:has(.sol-picker) :is(.play-note,.sol-limit) {display:none;}
+}
+@media (max-width:600px) and (max-height:680px) {
+    #board .sol-freecell .sol-tip:has(.sol-picker) .play-note {display:none;}
+    #board .sol-freecell .sol-tip:has(.sol-picker) .action,
+    #board .sol-freecell .sol-ranks button {min-height:35px;}
+    #board .sol-freecell:has(.sol-picker) {--peek:19px;}
+    .sol-freecell .sol-ranks {margin-block:4px; gap:3px;}
+}
+
+@media (max-width:480px) {
+    /* Keep the open search compact. Other shortcuts return on close. */
+    #board .sol-freecell .sol-tip:has(.sol-picker) .sol-tools .action:not([data-act=find]) {display:none;}
+}

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 312 336">
+  <title>Laughing pocket calculator waving hello</title>
+  <defs>
+    <g id="key" stroke="#123429" stroke-width="3.4">
+      <rect y="3.4" width="25" height="17" rx="5" fill="#123429"/>
+      <rect width="25" height="17" rx="5"/>
+    </g>
+    <path id="glint" d="M0-19Q2-2 14 0 2 2 0 19-2 2-14 0-2-2 0-19Z"/>
+  </defs>
+  <ellipse cx="148" cy="305" rx="119" ry="10" opacity=".15" fill="#31523a"/>
+  <g fill="#13392b">
+    <use href="#glint" x="55" y="47"/><use href="#glint" transform="translate(34 68) scale(.57)"/>
+    <use href="#glint" transform="translate(263 237) scale(.72)"/>
+  </g>
+  <g stroke="#13392b" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Supple arms and legs -->
+    <path d="M82 146Q24 149 41 220M192 174Q254 198 256 125M112 227Q88 248 99 282M160 234Q153 267 194 283" fill="none" stroke-width="14"/>
+    <g fill="#fffef1">
+      <path d="M45 276Q56 264 81 275Q78 261 93 261L112 260Q123 262 121 276L123 291Q113 301 49 299C34 299 30 285 45 276Z"/>
+      <path d="M37 290Q75 294 122 285L124 295Q111 304 44 300Q35 300 37 290Z" fill="#a7d475"/>
+      <path d="m80 275-5 6m-4-9-5 6m21-12 20-1" stroke-width="3.1"/>
+      <path d="M167 274Q167 268 182 260Q192 253 199 262L207 271Q234 260 246 278Q256 293 239 297Q203 302 170 293Z"/>
+      <path d="M170 286Q201 293 249 284L249 293Q243 303 173 297Z" fill="#a7d475"/>
+      <path d="m211 271 5 6m4-8 6 6m-47-4 13-7" stroke-width="3.1"/>
+      <!-- The waving glove -->
+      <path d="M244 132Q221 128 215 103Q212 89 222 90Q227 90 233 100L222 75Q217 61 227 59Q234 57 244 82L242 58Q241 45 252 46Q262 47 261 81L268 62Q274 51 282 57Q291 62 278 90Q294 76 300 86Q304 94 292 104L275 123Q263 137 244 132Z"/>
+      <path d="M233 99Q256 93 259 111M246 97Q250 90 261 91" fill="none" stroke-width="3.5"/>
+      <path d="M234 128Q237 119 249 124L271 129Q280 132 276 140Q274 145 264 143L240 138Q232 136 234 128Z"/>
+    </g>
+    <path d="M209 46l-14-13m31 4-5-20m54 19 9-14" fill="none" stroke-width="5.5"/>
+    <!-- Housing and keys -->
+    <g transform="rotate(10 137 154)">
+      <rect x="67" y="71" width="150" height="178" rx="25" fill="#326747"/>
+      <path d="M210 220Q219 220 212 231L202 240 185 229M206 85l6 7" fill="#13392b"/>
+      <rect x="58" y="62" width="150" height="178" rx="23" fill="#fffbe9"/>
+      <rect x="72" y="76" width="122" height="64" rx="13" fill="#9acd72"/>
+      <rect x="74" y="81" width="118" height="57" rx="11" fill="#d0f39e" stroke="none"/>
+      <path d="M92 103q7-13 15 0M158 103q7-13 15 0" fill="none" stroke-width="5.8"/>
+      <path d="M111 108Q132 115 153 106Q152 130 133 130Q116 130 111 108Z" fill="#13392b" stroke-width="3"/>
+      <path d="M121 123q9-10 23 1-11 10-23-1Z" stroke="none" fill="#ff8666"/>
+      <path d="M88 112h12m65 0h12" stroke="#85c75d" stroke-width="6"/>
+      <g fill="#f6f5dc">
+        <use href="#key" x="74" y="151"/><use href="#key" x="105" y="151"/><use href="#key" x="136" y="151"/>
+        <use href="#key" x="74" y="178"/><use href="#key" x="105" y="178"/><use href="#key" x="136" y="178"/>
+        <use href="#key" x="74" y="205"/><use href="#key" x="105" y="205"/><use href="#key" x="136" y="205"/>
+        <use href="#key" x="167" y="151" fill="#ff9569"/>
+        <rect x="167" y="181" width="25" height="44" rx="6" fill="#13392b" stroke-width="3.4"/>
+        <rect x="167" y="178" width="25" height="44" rx="6" fill="#9fdd65" stroke-width="3.4"/>
+        <path d="M174 197h11m-11 7h11m-5.5-49v9m-4.5-4.5h9" stroke-width="3.3"/>
+      </g>
+    </g>
+    <!-- Gloved hand on the receipt -->
+    <path d="M29 197q-5-9 7-13l19-3q10-1 10 7t-12 10l-16 3q-7 1-8-4Z" fill="#fffef1"/>
+    <path d="M40 200q-10-1-16 8-11 14-7 26 4 8 12 3 0 12 14 9 10 9 19-3 8 0 13-7 7-12-6-20l-11-18Z" fill="#fffef1"/>
+    <path d="M29 237v-13m14 22v-19m19 16-2-14" stroke-width="3.4"/>
+  </g>
+</svg>

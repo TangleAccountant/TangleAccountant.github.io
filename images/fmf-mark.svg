@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 46" fill="none" stroke-linejoin="round">
+  <title>Smiling banknote</title>
+  <g transform="rotate(-10 28 23)">
+    <rect x="3" y="9" width="49" height="30" rx="4" fill="#8fc96c"/>
+    <rect x="4" y="6" width="49" height="30" rx="4" stroke="#142e24" stroke-width="1.75" fill="#d7f495"/>
+    <g stroke="#142e24" stroke-width="1.8" stroke-linecap="round">
+      <path d="M21 10H13q0 5-5 5v12q5 0 5 5h8m15 0h8q0-5 5-5V15q-5 0-5-5h-8"/>
+      <circle cx="28.5" cy="21" r="11.5" fill="#def79f"/>
+      <path d="M23.2 23q5 8 10.5 0M26 18v2m5-2v2" stroke-width="2.2"/>
+    </g>
+  </g>
+</svg>
