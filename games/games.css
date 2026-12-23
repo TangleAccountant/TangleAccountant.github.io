@@ -385,6 +385,7 @@
 /* The two original games share the site's framed feature treatment. */
 .games-originals {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: clamp(1rem, 2.3vw, 1.7rem);
     margin-top: clamp(1.4rem, 2.6vw, 2.3rem);
 }
@@ -423,17 +424,19 @@
     .office-crew { transition: transform .35s var(--ease-out); }
     .hand-art:hover .office-crew { transform: scale(1.045) rotate(-2deg); }
 }
-@media (min-width: 1040px) {
-    .games-originals { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .games-originals .hand-copy {
-        padding: 2rem 0 2rem clamp(1.6rem, 2.5vw, 2.2rem);
-        display: flex;
-        flex-direction: column;
-        align-self: stretch;
+@media (min-width: 761px) {
+    #nine-to-survive {
+        grid-template-columns: 44% 56%;
+        background: radial-gradient(ellipse 54% 125% at 24% 50%, #257c78, transparent),
+                    linear-gradient(105deg, #13465a, #112f3d);
     }
-    .games-originals .hand-copy h2 { font-size: clamp(2rem, 3vw, 2.42rem); white-space: nowrap; }
-    .games-originals .hand-copy p:not(.home-label) { font-size: .97rem; text-wrap: pretty; }
-    .games-originals .home-links { margin-top: auto; }
+    #nine-to-survive::before { transform: scaleX(-1); }
+    #nine-to-survive .hand-art { grid-column: 1; grid-row: 1; }
+    #nine-to-survive .hand-copy {
+        grid-column: 2;
+        grid-row: 1;
+        padding-inline: clamp(1rem, 3vw, 2.9rem) clamp(2rem, 4vw, 3.75rem);
+    }
 }
 @media (max-width: 760px) {
     .office-crew { height: 100%; width: auto; }

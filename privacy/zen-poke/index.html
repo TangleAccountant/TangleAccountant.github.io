@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Privacy Policy for the Zen Poke mobile game and related pages on funnymanfinance.com.">
     <meta name="robots" content="index,follow">
-    <meta name="theme-color" content="#162b22">
+    <meta name="theme-color" content="#132f26">
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="canonical" href="https://funnymanfinance.com/privacy/zen-poke/">
@@ -20,7 +20,7 @@
     <meta name="twitter:description" content="Read the privacy policy for Zen Poke and the related support pages on funnymanfinance.com.">
     <meta name="twitter:image" content="https://funnymanfinance.com/images/zen-poke/updated/app-icon.png">
     <title>Zen Poke Privacy Policy | Funny Man Finance</title>
-    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/style.css?v=4d8ee912b142">
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-6RSLTND03L"></script>
     <script>
         window.dataLayer = window.dataLayer || [];
@@ -28,17 +28,19 @@
         gtag('js', new Date());
         gtag('config', 'G-6RSLTND03L');
     </script>
+    <script defer src="/js/navigation.js"></script>
     <script defer src="/js/analytics.js"></script>
 </head>
 <body>
     <header>
         <a href="/" class="site-logo">Funny Man Finance</a>
-        <button class="menu-toggle" aria-label="Toggle navigation">&#9776;</button>
-        <nav>
+        <button type="button" class="menu-toggle" aria-label="Toggle navigation" aria-controls="site-nav" aria-expanded="false">&#9776;</button>
+        <nav id="site-nav" aria-label="Main">
             <a href="/">Home</a>
-            <a href="/zen-poke/">Zen Poke</a>
+            <a href="/#projects">Projects</a>
+            <a href="/games/">Games</a>
+            <a href="/accountingjokes/">Accounting Jokes</a>
             <a href="/blog/">Blog</a>
-            <a href="/accountingjokes/">Jokes</a>
             <a href="/contact/">Contact</a>
         </nav>
     </header>
@@ -134,27 +136,40 @@
     </main>
 
     <footer class="site-footer">
-        <div class="footer-links">
-            <a href="/zen-poke/">Zen Poke</a>
-            <a href="/zen-poke/faq/">FAQ</a>
-            <a href="/zen-poke/android/">Android</a>
-            <a href="/support/zen-poke/">Support</a>
-            <a href="/privacy/zen-poke/">Privacy</a>
-            <a href="/terms/zen-poke/">Terms</a>
-            <a href="/contact/">Contact</a>
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <a class="site-logo" href="/">Funny Man Finance</a>
+                <p>&copy; 2026 Funny Man Finance / Andrew Worden</p>
+            </div>
+            <nav class="footer-links" aria-label="Footer">
+                <div>
+                    <h2>Explore</h2>
+                    <a href="/#projects">Projects</a>
+                    <a href="/accountingjokes/">Accounting Jokes</a>
+                    <a href="/blog/">Blog</a>
+                    <a href="/contact/">Contact</a>
+                </div>
+                <div>
+                    <h2>Games</h2>
+                    <a href="/games/">All games</a>
+                    <a href="/games/card-games/">Card Games</a>
+                    <a href="/hidden-euchre/">Hidden Euchre</a>
+                    <a href="/games/9-to-survive/">9 TO SURVIVE</a>
+                    <a href="/capital-cascade/">Capital Cascade</a>
+                    <a href="/accountingjokes/#audit">Punchline Audit</a>
+                </div>
+                <div class="footer-resources">
+                    <h2>Zen Poke</h2>
+                    <a href="/zen-poke/">App overview</a>
+                    <a href="/zen-poke/faq/">FAQ</a>
+                    <a href="/zen-poke/android/">Android</a>
+                    <a href="/support/zen-poke/">Support</a>
+                    <a href="/privacy/zen-poke/">Privacy</a>
+                    <a href="/terms/zen-poke/">Terms</a>
+                </div>
+            </nav>
         </div>
-        <p>&copy; 2026 Funny Man Finance / Andrew Worden</p>
     </footer>
 
-    <script>
-        document.querySelector('.menu-toggle').addEventListener('click', function() {
-            document.querySelector('nav').classList.toggle('active');
-        });
-        document.querySelectorAll('nav a').forEach(link => {
-            link.addEventListener('click', () => {
-                document.querySelector('nav').classList.remove('active');
-            });
-        });
-    </script>
 </body>
 </html>

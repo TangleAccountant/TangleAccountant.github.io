@@ -3,24 +3,24 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Play Capital Cascade, read Andrew Worden’s accounting jokes and explore his games, book and other projects.">
+    <meta name="description" content="Play Hidden Euchre and Capital Cascade, read Andrew Worden’s accounting jokes and explore his book and other projects.">
     <meta name="robots" content="index,follow">
-    <meta name="theme-color" content="#162b22">
+    <meta name="theme-color" content="#132f26">
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="canonical" href="https://funnymanfinance.com/">
     <meta property="og:site_name" content="Funny Man Finance">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Projects &amp; Accounting Jokes by Andrew Worden | Funny Man Finance">
-    <meta property="og:description" content="Play Capital Cascade, read Andrew Worden’s accounting jokes and explore his games, book and other projects.">
+    <meta property="og:description" content="Play Hidden Euchre and Capital Cascade, read Andrew Worden’s accounting jokes and explore his book and other projects.">
     <meta property="og:url" content="https://funnymanfinance.com/">
     <meta property="og:image" content="https://funnymanfinance.com/images/accounting_jokes.png">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Projects &amp; Accounting Jokes by Andrew Worden | Funny Man Finance">
-    <meta name="twitter:description" content="Play Capital Cascade, read Andrew Worden’s accounting jokes and explore his games, book and other projects.">
+    <meta name="twitter:description" content="Play Hidden Euchre and Capital Cascade, read Andrew Worden’s accounting jokes and explore his book and other projects.">
     <meta name="twitter:image" content="https://funnymanfinance.com/images/accounting_jokes.png">
     <title>Projects &amp; Accounting Jokes by Andrew Worden | Funny Man Finance</title>
-    <link rel="stylesheet" href="/css/style.css?v=e834bc3feaba">
+    <link rel="stylesheet" href="/css/style.css?v=4d8ee912b142">
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-6RSLTND03L"></script>
     <script>
         window.dataLayer = window.dataLayer || [];
@@ -28,6 +28,7 @@
         gtag('js', new Date());
         gtag('config', 'G-6RSLTND03L');
     </script>
+    <script defer src="/js/navigation.js"></script>
     <script defer src="/js/analytics.js"></script>
     <script type="application/ld+json">
         {
@@ -60,6 +61,11 @@
                             "url": "https://funnymanfinance.com/accountingjokes/"
                         },
                         {
+                            "@type": "VideoGame",
+                            "name": "Hidden Euchre",
+                            "url": "https://funnymanfinance.com/hidden-euchre/"
+                        },
+                        {
                             "@type": "SoftwareApplication",
                             "name": "Capital Cascade",
                             "url": "https://funnymanfinance.com/capital-cascade/"
@@ -81,16 +87,13 @@
 <body class="portfolio-home">
     <header>
         <a href="/" class="site-logo">Funny Man Finance</a>
-        <button class="menu-toggle" aria-label="Toggle navigation">&#9776;</button>
-        <nav aria-label="Main">
-            <a href="/" aria-current="page">Home</a>
+        <button type="button" class="menu-toggle" aria-label="Toggle navigation" aria-controls="site-nav" aria-expanded="false">&#9776;</button>
+        <nav id="site-nav" aria-label="Main">
+            <a href="/">Home</a>
             <a href="/#projects">Projects</a>
             <a href="/games/">Games</a>
             <a href="/accountingjokes/">Accounting Jokes</a>
-            <a href="/capital-cascade/">Capital Cascade</a>
             <a href="/blog/">Blog</a>
-            <a href="/zen-poke/">Zen Poke</a>
-            <a href="/post-fiat/">Post Fiat</a>
             <a href="/contact/">Contact</a>
         </nav>
     </header>
@@ -99,27 +102,47 @@
         <section class="home-intro">
             <div class="home-wrap intro-grid">
                 <div>
-                    <p class="home-label">Andrew Worden · Funny Man Finance</p>
-                    <h1>Side projects &amp;<br><i>accounting jokes.</i></h1>
+                    <p class="home-label">By Andrew Worden</p>
+                    <h1>Side projects &amp;<br><i>accounting <span>jokes.</span></i></h1>
                     <p>I’m Andrew. I build games and write jokes about money. The jokes are free. I’m working on the cash flow.</p>
                     <div class="home-links">
-                        <a class="button-link" href="#projects">Explore projects ↓</a>
-                        <a class="button-link button-link-secondary" href="/accountingjokes/#all-jokes">Read all 72 jokes</a>
+                        <a class="button-link" href="#projects">Explore projects <span aria-hidden="true">↓</span></a>
+                        <a href="/accountingjokes/#all-jokes">Read all 72 jokes <span aria-hidden="true">→</span></a>
                     </div>
                 </div>
                 <article id="jokes" aria-labelledby="joke-heading">
                     <div class="joke-copy">
-                        <h2 class="home-label" id="joke-heading">Accounting jokes</h2>
-                        <div aria-live="polite" aria-atomic="true">
+                        <h2 id="joke-heading">Joke receipt <span id="joke-number">No. 01</span></h2>
+                        <div class="joke-pair" aria-live="polite" aria-atomic="true">
                             <p id="setup">What do you call really tall expenses?</p>
                             <p id="punch">Overhead.</p>
                         </div>
-                        <button id="another" type="button" hidden>Another joke ↻</button>
+                        <div class="receipt-end">
+                            <button id="another" type="button" hidden>
+                                <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4v6h-6M4 20v-6h6M20 10a8.25 8.25 0 0 0-15-3m-1 7a8.25 8.25 0 0 0 15 3"/></svg>
+                                Another joke
+                            </button>
+                        </div>
                     </div>
-                    <img src="/images/accounting_jokes.png" alt="" width="1536" height="1024">
+                    <img class="mascot" src="/images/calculator.svg" alt="" width="312" height="336">
                 </article>
             </div>
         </section>
+
+        <article id="hidden-euchre" class="home-wrap hand-feature" aria-labelledby="euchre-title">
+            <div class="hand-copy">
+                <p class="home-label">Featured game</p>
+                <h2 id="euchre-title">Hidden Euchre</h2>
+                <p>Euchre meets solitaire. Call trump, then play the bottom card of a column to uncover the next one. Can you outplay the Jester?</p>
+                <div class="home-links">
+                    <a class="button-link" href="/hidden-euchre/"><svg aria-hidden="true" viewBox="0 0 14 16" width="13" height="15" fill="currentColor"><path d="M1 2q0-2 2-1l10 6q1.4 1 0 2L3 15q-2 1-2-1Z"/></svg>Play Hidden Euchre</a>
+                    <a href="/games/">Browse all games <span aria-hidden="true">→</span></a>
+                </div>
+            </div>
+            <a class="hand-art" href="/hidden-euchre/" aria-label="Open the Hidden Euchre table">
+                <img src="/images/euchre-hand.svg" width="544" height="337" alt="">
+            </a>
+        </article>
 
         <section id="projects" class="home-wrap">
             <h2>Selected projects</h2>
@@ -138,12 +161,12 @@
                 </article>
                 <article id="book" class="project-feature">
                     <a class="project-art" href="/blog/blog-post-1.html" aria-label="Read the story behind the book">
-                        <img src="/images/blog_how_i_made_over_1000_4.jpg" alt="Financial Jokes for Financial Folks book cover">
+                        <span class="book-cover"><img src="/images/blog_how_i_made_over_1000_4.jpg" alt="Financial Jokes for Financial Folks book cover" loading="lazy"></span>
                     </a>
                     <div>
-                        <p class="home-label">The joke book</p>
+                        <p class="home-label">The book</p>
                         <h3>Financial Jokes for Financial Folks</h3>
-                        <p>I wrote a book of accounting jokes. Then I did the math on what it cost to publish and how much it earned.</p>
+                        <p>I published a book of accounting jokes. Then I did the math on what it cost and how much it earned.</p>
                         <div class="home-links">
                             <a class="button-link" href="/blog/blog-post-1.html">Behind the book</a>
                             <a href="https://a.co/d/hB4nvh5">View on Amazon ↗</a>
@@ -152,33 +175,11 @@
                 </article>
             </div>
 
-            <article id="hidden-euchre" class="hand-feature" aria-labelledby="euchre-title">
-                <div class="hand-copy">
-                    <p class="home-label">Featured game</p>
-                    <h2 id="euchre-title">Hidden Euchre</h2>
-                    <p>Euchre meets solitaire. Call trump, then play the bottom card of a column to uncover the next one. Can you outplay the Jester?</p>
-                    <div class="home-links">
-                        <a class="button-link" href="/hidden-euchre/"><svg aria-hidden="true" viewBox="0 0 14 16" width="13" height="15" fill="currentColor"><path d="M1 2q0-2 2-1l10 6q1.4 1 0 2L3 15q-2 1-2-1Z"/></svg>Play Hidden Euchre</a>
-                        <a href="/games/">Browse all games <span aria-hidden="true">→</span></a>
-                    </div>
-                </div>
-                <a class="hand-art" href="/hidden-euchre/" aria-label="Open the Hidden Euchre table">
-                    <img src="/images/euchre-hand.svg" width="544" height="337" alt="">
-                </a>
-            </article>
-
-            <div class="archive-links">
-                <h3>More jokes</h3>
-                <a href="/accountingjokes/#audit">Play Punchline Audit</a>
-                <a href="/accountingjokes/#all-jokes">Full archive</a>
-                <a href="/accountant-jokes/">Accountants &amp; audits</a>
-                <a href="/finance-jokes/">Money &amp; investing</a>
-            </div>
             <h2>More projects</h2>
             <div class="project-pair">
                 <div class="project-note" id="zen-poke">
                     <a class="app-card-thumb-link" href="/zen-poke/" aria-label="Open the Zen Poke page">
-                        <img src="images/zen-poke/updated/01-hero.png" alt="Zen Poke puzzle selection screen" class="app-card-thumb" loading="lazy">
+                        <img src="/images/zen-poke/updated/app-icon.png" alt="Zen Poke app icon" class="app-card-thumb" loading="lazy">
                     </a>
                     <h3><a href="/zen-poke/">Zen Poke</a></h3>
                     <p>Uncover felt illustrations one tap at a time in a quiet puzzle game for iPhone and iPad.</p>
@@ -230,13 +231,20 @@
                 </div>
 
             </div>
+            <div class="archive-links">
+                <h3>More jokes</h3>
+                <a href="/accountingjokes/#audit">Play Punchline Audit</a>
+                <a href="/accountingjokes/#all-jokes">Full archive</a>
+                <a href="/accountant-jokes/">Accountants &amp; audits</a>
+                <a href="/finance-jokes/">Money &amp; investing</a>
+            </div>
         </section>
 
         <div class="home-wrap project-pair home-notes">
             <section id="blog">
                 <h2>Selected writing</h2>
-                <a href="/blog/skydive-and-the-balance-sheet.html">My First Audit in Capital Cascade Was for $32</a>
                 <ul>
+                    <li><a href="/blog/skydive-and-the-balance-sheet.html">My First Audit in Capital Cascade Was for $32</a></li>
                     <li><a href="/blog/blog-post-1.html">How I made over $1,000 in one month by self-publishing a joke book</a></li>
                     <li><a href="/post-fiat/contributor-readiness/">Post Fiat Contributor-Readiness Brief</a></li>
                     <li><a href="/blog/poke-to-reveal-games-asmr-stress-relief-2026.html">Why Poke-to-Reveal Games Are the New ASMR for Stress Relief in 2026</a></li>
@@ -256,41 +264,44 @@
     </main>
 
     <footer class="site-footer">
-        <div class="footer-links">
-            <a href="/#projects">Projects</a>
-            <a href="/games/">Games</a>
-            <a href="/accountingjokes/">Accounting Jokes</a>
-            <a href="/zen-poke/">Zen Poke</a>
-            <a href="/capital-cascade/">Capital Cascade</a>
-            <a href="/post-fiat/">Post Fiat</a>
-            <a href="/zen-poke/faq/">FAQ</a>
-            <a href="/zen-poke/android/">Android</a>
-            <a href="/support/zen-poke/">Support</a>
-            <a href="/privacy/zen-poke/">Privacy</a>
-            <a href="/terms/zen-poke/">Terms</a>
-            <a href="/contact/">Contact</a>
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <a class="site-logo" href="/">Funny Man Finance</a>
+                <p>Games, side projects and accounting humor by Andrew Worden.</p>
+                <p>&copy; 2026 Funny Man Finance / Andrew Worden</p>
+            </div>
+            <nav class="footer-links" aria-label="Footer">
+                <div>
+                    <h2>Explore</h2>
+                    <a href="/#projects">Projects</a>
+                    <a href="/post-fiat/">Post Fiat</a>
+                    <a href="/accountingjokes/">Accounting Jokes</a>
+                    <a href="/blog/">Blog</a>
+                    <a href="/contact/">Contact</a>
+                </div>
+                <div>
+                    <h2>Games</h2>
+                    <a href="/games/">All games</a>
+                    <a href="/games/card-games/">Card Games</a>
+                    <a href="/hidden-euchre/">Hidden Euchre</a>
+                    <a href="/games/9-to-survive/">9 TO SURVIVE</a>
+                    <a href="/capital-cascade/">Capital Cascade</a>
+                    <a href="/accountingjokes/#audit">Punchline Audit</a>
+                </div>
+                <div class="footer-resources">
+                    <h2>Zen Poke</h2>
+                    <a href="/zen-poke/">App overview</a>
+                    <a href="/zen-poke/faq/">FAQ</a>
+                    <a href="/zen-poke/android/">Android</a>
+                    <a href="/support/zen-poke/">Support</a>
+                    <a href="/privacy/zen-poke/">Privacy</a>
+                    <a href="/terms/zen-poke/">Terms</a>
+                </div>
+            </nav>
         </div>
-        <p>Games, side projects and accounting humor by Andrew Worden.</p>
-        <p>&copy; 2026 Funny Man Finance / Andrew Worden</p>
     </footer>
 
     <script>
-        const toggle = document.querySelector('.menu-toggle');
-        const nav = document.querySelector('header nav');
-        function setMenu(open) {
-            nav.classList.toggle('active', open);
-            toggle.setAttribute('aria-expanded', String(open));
-        }
-        setMenu(false);
-        toggle.addEventListener('click', () => setMenu(!nav.classList.contains('active')));
-        nav.addEventListener('click', () => setMenu(false));
-        document.addEventListener('keydown', e => {
-            if (e.key === 'Escape' && nav.classList.contains('active')) {
-                setMenu(false);
-                toggle.focus();
-            }
-        });
-
         // A small sample from Andrew’s archive. The first joke works without JS.
         const setup = document.getElementById('setup');
         const punch = document.getElementById('punch');
@@ -305,7 +316,7 @@
         ];
         // Reserve room for the longest pair at this width, even after a font swap.
         const sample = setup.parentElement;
-        sample.className = 'joke-pair';
+        const receiptNumber = document.getElementById('joke-number');
         for (const [question, answer] of jokes.slice(1)) {
             const pair = document.createElement('div');
             pair.className = 'joke-pair';
@@ -323,6 +334,7 @@
         another.onclick = () => {
             joke = (joke + 1) % jokes.length;
             [setup.textContent, punch.textContent] = jokes[joke];
+            receiptNumber.textContent = 'No. ' + String(joke + 1).padStart(2, '0');
         };
         function showGuide() {
             if (location.hash === '#guides') {
